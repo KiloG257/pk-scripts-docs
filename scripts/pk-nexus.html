@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PK Nexus | PK Scripts Documentation</title>
+<style>
+:root{--bg:#0b0e14;--panel:#111722;--text:#e8edf5;--muted:#98a5b8;--accent:#35c9e8;--border:#263244}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#0e131d;border-bottom:1px solid var(--border)}
+.logo{font-size:21px;font-weight:800}.logo span{color:var(--accent)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 68px)}
+aside{padding:30px 22px;border-right:1px solid var(--border);background:#0e131d}
+aside h4{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin:25px 0 12px}
+aside a{display:block;padding:10px 12px;border-radius:6px;font-size:14px;color:var(--muted)}
+aside a:hover,aside a.active{background:#172633;color:var(--accent)}
+main{max-width:1000px;width:100%;padding:55px 7%}
+.tag{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:1px}
+h1{font-size:42px;margin:15px 0}h2{font-size:23px;margin-top:45px}
+p,li{color:var(--muted);line-height:1.8}
+.card{padding:22px;background:var(--panel);border:1px solid var(--border);border-radius:9px;margin:20px 0}
+pre{background:#080c12;border:1px solid var(--border);border-radius:8px;padding:18px;overflow-x:auto;color:#8ee6f5}
+code{font-family:Consolas,monospace}
+.note{border-left:3px solid var(--accent);padding:12px 17px;background:#11202b;color:var(--muted);margin:20px 0}
+footer{border-top:1px solid var(--border);padding:20px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--border)}main{padding:35px 22px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="../index.html">PK <span>SCRIPTS</span></a>
+<a href="../index.html">← Documentation Home</a>
+</header>
+<div class="layout">
+<aside>
+<h4>PK NEXUS</h4>
+<a class="active" href="#overview">Overview</a>
+<a href="#features">Features</a>
+<a href="#requirements">Requirements</a>
+<a href="#setup">Getting Started</a>
+<a href="#installation">Installation</a>
+<a href="#configuration">Configuration</a>
+<a href="#integrations">Integrations</a>
+<a href="#permissions">Permissions</a>
+<a href="#commands">Commands</a>
+<a href="#troubleshooting">Troubleshooting</a>
+<h4>OTHER RESOURCES</h4>
+<a href="pk-notify.html">PK Notify</a>
+<a href="pk-textui.html">PK TextUI</a>
+<a href="pk-government.html">PK Government</a>
+<a href="pk-sportsbook.html">PK Sportsbook</a>
+<a href="pk-dragstrip.html">PK Drag Strip</a>
+<a href="pk-vehicle-lifts.html">PK Vehicle Lift Kits</a>
+</aside>
+<main>
+<span class="tag">PK SCRIPTS DEVELOPMENT</span>
+<h1>PK Nexus</h1>
+<p>
+Welcome to the official PK Nexus documentation.
+Learn how to configure, manage and integrate PK Nexus
+with your Discord community and supported services.
+</p>
+
+<div class="card">
+<strong>Product:</strong> PK Nexus<br><br>
+<strong>Developer:</strong> PK Scripts Development<br><br>
+<strong>Platform:</strong> Discord<br><br>
+<strong>Product type:</strong> Discord Bot<br><br>
+<strong>Status:</strong> Released<br><br>
+<strong>Version:</strong> To be confirmed
+</div>
+
+<h2 id="overview">Overview</h2>
+<p>
+PK Nexus is a Discord management and community integration
+bot developed by PK Scripts. This documentation provides
+guidance for server owners using the bot.
+</p>
+
+<h2 id="features">Features</h2>
+<ul>
+<li>Discord server management tools</li>
+<li>Community automation and management</li>
+<li>Configurable bot integrations</li>
+<li>PK Scripts ecosystem integration</li>
+</ul>
+<p>Additional features and module-specific instructions will be documented as they are verified.</p>
+
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>A Discord account</li>
+<li>A Discord server where you have permission to add applications</li>
+<li>PK Nexus bot access</li>
+</ul>
+
+<h2 id="setup">Getting Started</h2>
+<ol>
+<li>Obtain access to PK Nexus through its official distribution channel.</li>
+<li>Invite the bot to your Discord server using its official authorization link.</li>
+<li>Grant only the permissions required by the features you enable.</li>
+<li>Review the bot's setup instructions.</li>
+<li>Verify that the bot is online and responding.</li>
+</ol>
+
+<h2 id="installation">Installation</h2>
+<p>
+PK Nexus is hosted as a Discord application. It does not require
+installation inside your FiveM server unless a separately
+documented integration requires it.
+</p>
+
+<h2 id="configuration">Configuration</h2>
+<p>
+Configure PK Nexus using its supported dashboard, setup commands
+or configuration tools. Exact settings will be documented
+against the current bot release.
+</p>
+
+<h2 id="integrations">Integrations</h2>
+<p>
+Integration documentation will cover supported external
+services, FiveM connections, server management features
+and other supported applications.
+</p>
+
+<h2 id="permissions">Permissions</h2>
+<div class="note">
+Only grant the permissions required for the features your
+Discord server uses. Review administrator-level access
+carefully before authorizing the bot.
+</div>
+<p>
+Exact permission requirements will be listed by feature
+once verified.
+</p>
+
+<h2 id="commands">Commands</h2>
+<p>
+Bot commands, slash command options, parameters and examples
+will be documented here as they are verified.
+</p>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li>Verify the bot has been invited to your Discord server.</li>
+<li>Check its assigned role and channel permissions.</li>
+<li>Confirm required integrations are connected.</li>
+<li>Check the bot's status and available logs.</li>
+</ul>
+
+<footer>© 2026 PK Scripts Development. All rights reserved.</footer>
+</main>
+</div>
+</body>
+</html>
