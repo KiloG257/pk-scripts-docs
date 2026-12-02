@@ -6,32 +6,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PK Government | PK Scripts Documentation</title>
 <style>
-:root{--bg:#0b0e14;--panel:#111722;--text:#e8edf5;--muted:#98a5b8;--accent:#35c9e8;--border:#263244}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
-a{text-decoration:none;color:inherit}
-header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#0e131d;border-bottom:1px solid var(--border)}
-.logo{font-size:21px;font-weight:800}.logo span{color:var(--accent)}
-.layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 68px)}
-aside{padding:30px 22px;border-right:1px solid var(--border);background:#0e131d}
-aside h4{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin:25px 0 12px}
-aside a{display:block;padding:10px 12px;border-radius:6px;font-size:14px;color:var(--muted)}
-aside a:hover,aside a.active{background:#172633;color:var(--accent)}
-main{max-width:1000px;width:100%;padding:55px 7%}
-.tag{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:1px}
-h1{font-size:42px;margin:15px 0}h2{font-size:23px;margin-top:45px}
-p,li{color:var(--muted);line-height:1.8}
-.card{padding:22px;background:var(--panel);border:1px solid var(--border);border-radius:9px;margin:20px 0}
-pre{background:#080c12;border:1px solid var(--border);border-radius:8px;padding:18px;overflow-x:auto;color:#8ee6f5}
-code{font-family:Consolas,monospace}
-.note{border-left:3px solid var(--accent);padding:12px 17px;background:#11202b;color:var(--muted);margin:20px 0}
-footer{border-top:1px solid var(--border);padding:20px;text-align:center;color:var(--muted);font-size:12px}
-@media(max-width:750px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--border)}main{padding:35px 22px}}
+:root {
+    --accent: #19d3ff; --accent-rgb: 25, 211, 255; --accent2: #2f7dff; --accent2-rgb: 47, 125, 255;
+    --bg: #050a14; --panel: #0c1424; --panel2: #121c31; --text: #eaf4ff; --muted: #8ea4c0;
+    --border: rgba(25, 211, 255, .2); --ok: #2be6a3;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; color: var(--text); font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.7; min-height: 100vh;
+    background: linear-gradient(rgba(var(--accent-rgb), .035) 1px, transparent 1px) 0 0 / 100% 28px, var(--bg); }
+a { color: inherit; text-decoration: none; }
+main a:not(.btn) { color: var(--accent); } main a:hover { text-decoration: underline; }
+::selection { background: rgba(var(--accent-rgb), .35); }
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), .5); border-radius: 4px; } ::-webkit-scrollbar-track { background: #070d18; }
+
+.pk-mark { display: inline-block; font-family: Roboto, "Segoe UI", sans-serif; font-weight: 900; font-style: italic; letter-spacing: -1px; font-size: 21px;
+    padding: 3px 8px 3px 4px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), .45);
+    background: linear-gradient(90deg, #fff 0 52%, var(--accent) 52% 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), .6)); }
+
+header { position: sticky; top: 0; z-index: 10; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 7%;
+    background: linear-gradient(180deg, #0a1a2b, #050a14); border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 0 rgba(var(--accent-rgb), .25), 0 10px 30px rgba(0, 0, 0, .35); }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: 3px; text-shadow: 0 0 14px rgba(var(--accent-rgb), .45); }
+header > a:not(.logo) { color: var(--muted); font-size: 14px; transition: .2s; }
+header > a:not(.logo):hover { color: var(--accent); text-shadow: 0 0 12px rgba(var(--accent-rgb), .6); text-decoration: none; }
+
+.layout { display: grid; grid-template-columns: 260px 1fr; max-width: 1400px; margin: auto; min-height: calc(100vh - 68px); }
+aside { position: sticky; top: 68px; align-self: start; max-height: calc(100vh - 68px); overflow-y: auto; padding: 30px 22px; border-right: 1px solid var(--border); }
+aside h3, aside h4 { color: var(--accent); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin: 25px 0 12px; text-shadow: 0 0 10px rgba(var(--accent-rgb), .5); }
+aside h3:first-child, aside h4:first-child { margin-top: 0; }
+aside h3::before, aside h4::before { content: "▰ "; }
+aside a { display: block; color: var(--muted); padding: 9px 12px; border-radius: 8px; font-size: 14px; border-left: 2px solid transparent; transition: .18s; }
+aside a:hover, aside a.active { color: var(--accent); background: rgba(var(--accent-rgb), .1); border-left-color: var(--accent); text-decoration: none; }
+
+main { padding: 50px 6%; max-width: 1050px; width: 100%; }
+.tag, .eyebrow { display: inline-block; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 12px; border-radius: 30px;
+    border: 1px solid rgba(var(--accent-rgb), .45); background: rgba(var(--accent-rgb), .08); box-shadow: 0 0 16px rgba(var(--accent-rgb), .18); }
+h1 { font-size: 42px; margin: 18px 0 10px; font-weight: 900; letter-spacing: -.5px; text-shadow: 0 0 28px rgba(var(--accent-rgb), .3); }
+h2 { font-size: 23px; margin-top: 46px; padding-bottom: 10px; border-bottom: 1px solid var(--border); letter-spacing: .5px; }
+h2::before { content: "▰ "; color: var(--accent); text-shadow: 0 0 12px rgba(var(--accent-rgb), .8); }
+h3 { margin-top: 25px; }
+p, li { color: var(--muted); line-height: 1.8; }
+li::marker { color: var(--accent); }
+.subtitle { font-size: 17px; max-width: 750px; }
+strong { color: var(--text); }
+
+.card { position: relative; padding: 22px; margin: 20px 0; border-radius: 14px; border: 1px solid var(--border);
+    background: linear-gradient(160deg, rgba(var(--accent-rgb), .09), var(--panel) 48%); box-shadow: inset 0 1px 0 rgba(var(--accent-rgb), .3); }
+.card::before, .card::after { content: ""; position: absolute; width: 16px; height: 16px; filter: drop-shadow(0 0 4px var(--accent)); pointer-events: none; }
+.card::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); border-radius: 14px 0 0 0; }
+.card::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); border-radius: 0 0 14px 0; }
+.card h3 { margin-top: 0; color: var(--accent); text-shadow: 0 0 12px rgba(var(--accent-rgb), .45); }
+
+.note, .notice { margin: 20px 0; padding: 14px 18px; color: var(--muted); border-radius: 10px; border-left: 3px solid var(--accent);
+    background: linear-gradient(90deg, rgba(var(--accent-rgb), .12), rgba(var(--accent-rgb), .03)); box-shadow: 0 0 18px rgba(var(--accent-rgb), .08); }
+
+code { font-family: Consolas, "Courier New", monospace; color: var(--accent); background: rgba(var(--accent-rgb), .1); padding: 2px 6px; border-radius: 5px; }
+pre { background: #030710; border: 1px solid var(--border); border-radius: 10px; padding: 18px; overflow-x: auto; color: #9fe9ff; box-shadow: inset 0 0 24px rgba(var(--accent-rgb), .06); }
+pre code { background: none; padding: 0; color: inherit; }
+
+
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: block; overflow-x: auto; }
+thead { background: rgba(var(--accent-rgb), .12); }
+th { color: var(--accent); text-align: left; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 11px 14px; white-space: nowrap; }
+td { padding: 10px 14px; color: var(--muted); border-top: 1px solid var(--border); vertical-align: top; }
+td:first-child { color: var(--text); white-space: nowrap; }
+tbody tr:hover { background: rgba(var(--accent-rgb), .05); }
+main ol li, main ul li { margin-bottom: 4px; }
+main { min-width: 0; overflow-wrap: anywhere; }
+pre, pre code { overflow-wrap: normal; }
+.layout { grid-template-columns: 260px minmax(0, 1fr); }
+
+footer { border-top: 1px solid var(--border); margin-top: 50px; padding: 22px; text-align: center; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 800px) {
+    header { position: static; }
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    aside { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--border); }
+    main { padding: 32px 22px; }
+    h1 { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <header>
-<a class="logo" href="../index.html">PK <span>SCRIPTS</span></a>
+<a class="logo" href="../index.html"><span class="pk-mark">PK</span>SCRIPTS</a>
 <a href="../index.html">← Documentation Home</a>
 </header>
 <div class="layout">
@@ -42,10 +103,14 @@ footer{border-top:1px solid var(--border);padding:20px;text-align:center;color:v
 <a href="#requirements">Requirements</a>
 <a href="#installation">Installation</a>
 <a href="#configuration">Configuration</a>
+<a href="#modules">Modules</a>
+<a href="#jobs">Staff Jobs</a>
+<a href="#database">Database</a>
 <a href="#frameworks">Frameworks</a>
 <a href="#inventory">Inventory Integration</a>
+<a href="#integrations">Integrations</a>
 <a href="#taxes">Tax Collection</a>
-<a href="#exports">Exports & Events</a>
+<a href="#exports">Exports &amp; Events</a>
 <a href="#troubleshooting">Troubleshooting</a>
 <h4>OTHER RESOURCES</h4>
 <a href="pk-notify.html">PK Notify</a>
@@ -58,89 +123,331 @@ footer{border-top:1px solid var(--border);padding:20px;text-align:center;color:v
 <main>
 <span class="tag">PK SCRIPTS DEVELOPMENT</span>
 <h1>PK Government</h1>
-<p>
+<p class="subtitle">
 Welcome to the official PK Government documentation.
 This guide covers installation, configuration, government
 management and supported integrations.
 </p>
 <div class="card">
-<strong>Resource:</strong> PK Government<br><br>
+<strong>Resource:</strong> PK Government (<code>pk_government</code>)<br><br>
 <strong>Developer:</strong> PK Scripts Development<br><br>
-<strong>Platform:</strong> FiveM<br><br>
-<strong>Framework:</strong> Multi-framework<br><br>
-<strong>Target support:</strong> ox_target / qb-target<br><br>
-<strong>Inventory:</strong> Multiple inventory bridges<br><br>
-<strong>Version:</strong> To be confirmed
+<strong>Platform:</strong> FiveM (Lua 5.4, <code>cerulean</code>)<br><br>
+<strong>Framework:</strong> QBCore, Qbox, ESX (auto-detected)<br><br>
+<strong>Target support:</strong> ox_target / qb-target, with an <code>[E]</code> key prompt fallback<br><br>
+<strong>Inventory:</strong> ox_inventory, qs-inventory (qs-advanced), qb-inventory / framework<br><br>
+<strong>Banking:</strong> nn_banking or the framework's own bank account<br><br>
+<strong>Version:</strong> 1.0.6
 </div>
 
 <h2 id="overview">Overview</h2>
 <p>
 PK Government is a government management resource developed
-by PK Scripts for FiveM roleplay servers. This documentation
-provides server owners with setup and integration guidance.
+by PK Scripts for FiveM roleplay servers. It gives players government offices to visit and gives
+staff the tools to run them. Every service can be switched off, so you only run what your server uses.
 </p>
 
 <h2 id="features">Features</h2>
 <ul>
-<li>Government system documentation</li>
-<li>Multi-framework architecture</li>
-<li>Third-eye integration documentation</li>
-<li>Multiple inventory integration guidance</li>
-<li>Tax collection configuration guidance</li>
-<li>Installation and troubleshooting instructions</li>
+<li><strong>Food assistance:</strong> applications, staff approval, a usable card item with an on-screen popup, a weekly balance and an export for shops to charge it</li>
+<li><strong>Unemployment:</strong> applications, staff approval and a weekly benefit that accrues to a balance players claim at the office</li>
+<li><strong>DMV:</strong> vehicle registration checked against the owned-vehicle table, with a weekly vehicle tax</li>
+<li><strong>Permits:</strong> hunting, fishing and weapon permits (configurable types and prices)</li>
+<li><strong>Taxes:</strong> weekly citizen, vehicle, business and property bills, with grace days, a late fee and optional registration suspension</li>
+<li><strong>Court:</strong> sentences, parole and fines for staff, with events your jail script can listen to</li>
+<li><strong>Staff tools:</strong> a department-based staff menu, a full audit log and optional Discord webhooks</li>
+<li><strong>Per-department offices:</strong> each office shows only its own services; peds, blips, and target or <code>[E]</code> interaction</li>
+<li><strong>Modular:</strong> turn any service off with a single <code>Enabled = false</code></li>
+<li><strong>Integrations:</strong> nn_banking, qs-inventory, ox_inventory, JG Dealerships vehicles</li>
 </ul>
 
 <h2 id="requirements">Requirements</h2>
 <div class="card">
-<p>Install the dependencies included with your purchased resource. Confirm the supported versions against the release package.</p>
+<h3>Required</h3>
+<ul>
+<li><a href="https://github.com/overextended/ox_lib" target="_blank" rel="noopener"><code>ox_lib</code></a> (menus, dialogs, callbacks, notifications)</li>
+<li><a href="https://github.com/overextended/oxmysql" target="_blank" rel="noopener"><code>oxmysql</code></a> and a MySQL or MariaDB database</li>
+<li>A supported framework: <code>qbx_core</code> (Qbox), <code>qb-core</code> or <code>es_extended</code></li>
+<li>A government-style job for staff (see <a href="#jobs">Staff Jobs</a>)</li>
+</ul>
+<h3>Recommended / optional</h3>
+<ul>
+<li><strong>OneSync</strong>: the server-side "must be at an office" check reads the player's position on the server. Without OneSync set <code>Config.Interaction.RequireNearby = false</code></li>
+<li><code>ox_target</code> or <code>qb-target</code> for third-eye interaction (otherwise an <code>[E]</code> prompt is used)</li>
+<li>An inventory: <code>ox_inventory</code>, <code>qs-inventory</code> or <code>qb-inventory</code></li>
+<li><code>nn_banking</code> if you want charges and payouts to appear in its transaction history</li>
+<li><code>jg-dealerships</code> (vehicles bought there are recognised by the DMV, see <a href="#integrations">Integrations</a>)</li>
+</ul>
+</div>
+<div class="note">
+Qbox is supported through its QBCore compatibility layer (<code>exports['qb-core']:GetCoreObject()</code>). Keep that layer enabled on Qbox servers.
 </div>
 
 <h2 id="installation">Installation</h2>
 <ol>
-<li>Back up your server and database.</li>
-<li>Extract PK Government into your resources directory.</li>
-<li>Import the supplied SQL file into your database, if included.</li>
-<li>Configure the framework and integration settings.</li>
-<li>Configure the resource start order.</li>
-<li>Restart your server and review the console.</li>
+<li><strong>Back up</strong> your server files and database.</li>
+<li>Extract the download and place the <code>pk_government</code> folder in your resources directory (for example <code>resources/[pk]/pk_government</code>). Keep the folder name <code>pk_government</code>.</li>
+<li><strong>Import the database.</strong> Run <code>sql/install.sql</code> against your server database (HeidiSQL, phpMyAdmin or the <code>mysql</code> client). It uses <code>CREATE TABLE IF NOT EXISTS</code>, so running it twice is safe. See <a href="#database">Database</a>.</li>
+<li><strong>Add the card item</strong> to your inventory and copy the card image. See <a href="#inventory">Inventory Integration</a>.</li>
+<li><strong>Create the staff jobs</strong> in your framework (or edit <code>Config.Departments</code> to use jobs you already have). See <a href="#jobs">Staff Jobs</a>.</li>
+<li><strong>Edit <code>config/config.lua</code></strong> (framework, inventory, banking, prices, locations). The defaults work out of the box on most servers. See <a href="#configuration">Configuration</a>.</li>
+<li><strong>Add the start order</strong> to <code>server.cfg</code>, below your framework, inventory, banking and target resources:</li>
 </ol>
-<pre><code># Example resource start entry
-ensure pk-government</code></pre>
+<pre><code># server.cfg
+ensure oxmysql
+ensure ox_lib
+ensure qb-core            # or qbx_core / es_extended
+ensure ox_inventory       # or qs-inventory / qb-inventory
+ensure nn_banking         # optional
+ensure ox_target          # or qb-target (optional)
+
+ensure pk_government</code></pre>
+<ol start="8">
+<li><strong>Restart the server</strong> and watch the console for errors.</li>
+<li><strong>Test:</strong> stand at City Hall and open the menu with the target or <code>[E]</code>, or run <code>/government</code> near an office. With a staff job, run <code>/govadmin</code>.</li>
+</ol>
+
+<h3>Upgrading from an earlier version</h3>
+<ol>
+<li>Back up your database and your current <code>config/config.lua</code>.</li>
+<li>Replace the resource folder with the new release.</li>
+<li>Run <code>sql/install.sql</code> again. It only creates tables that are missing; new columns on existing tables are added automatically when the resource starts.</li>
+<li>Re-apply your settings to the new <code>config/config.lua</code>. Keys added since 1.0.0 are: <code>Config.Banking</code>, <code>Config.Interaction.RequireNearby</code> and <code>ServerDistance</code>, <code>Config.Unemployment.UnemployedJob</code>, <code>Config.Court.MaxParoleDays</code>, <code>Config.DMV.Ownership</code> and the <code>Enabled</code> flags described under <a href="#modules">Modules</a>.</li>
+<li>Copy the card images again if you changed inventories, and restart the resource.</li>
+</ol>
 
 <h2 id="configuration">Configuration</h2>
 <p>
-Configure the resource using its supplied configuration files.
-Available options and their exact values will be documented
-after source review.
+All settings are in <code>config/config.lua</code>. The most important ones are below; the file has the full list.
 </p>
+
+<h3>General</h3>
+<table>
+<thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>Config.Framework</code></td><td><code>'auto'</code></td><td><code>auto</code>, <code>qb</code>, <code>qbox</code> or <code>esx</code></td></tr>
+<tr><td><code>Config.Target</code></td><td><code>'auto'</code></td><td><code>auto</code>, <code>ox_target</code> or <code>qb-target</code></td></tr>
+<tr><td><code>Config.Inventory</code></td><td><code>'auto'</code></td><td><code>auto</code>, <code>ox_inventory</code>, <code>qs-inventory</code> (alias <code>qs-advanced</code>) or <code>qb-inventory</code></td></tr>
+<tr><td><code>Config.Banking</code></td><td><code>'auto'</code></td><td><code>auto</code>, <code>nn_banking</code> or <code>framework</code></td></tr>
+<tr><td><code>Config.Payment.Order</code></td><td><code>{ 'bank', 'cash' }</code></td><td>Accounts tried, in order, when a player pays</td></tr>
+<tr><td><code>Config.Interaction</code></td><td>see file</td><td><code>Distance</code>, <code>UseTarget</code>, <code>UseKey</code> (38 = E), <code>RequireNearby</code>, <code>ServerDistance</code></td></tr>
+<tr><td><code>Config.Blips</code></td><td><code>true</code></td><td>Map blips for each office</td></tr>
+<tr><td><code>Config.Commands</code></td><td><code>government</code>, <code>govadmin</code></td><td>Citizen menu and staff menu commands</td></tr>
+<tr><td><code>Config.Webhooks</code></td><td>off</td><td>Set <code>Enabled = true</code> and a Discord <code>Url</code> to mirror the audit log</td></tr>
+<tr><td><code>Config.Scheduler</code></td><td>see file</td><td><code>TaxDay</code> and <code>BenefitDay</code> (0 = Sunday to 6 = Saturday), <code>IntervalMinutes</code> for the late-fee check</td></tr>
+</tbody>
+</table>
+
+<h3>Services</h3>
+<table>
+<thead><tr><th>Table</th><th>Key options</th></tr></thead>
+<tbody>
+<tr><td><code>Config.FoodStamps</code></td><td><code>WeeklyAmount</code> 750, <code>MaxBalance</code> 1500, <code>CardItem</code>, <code>AllowedItems</code> (the whitelist of items the card can buy)</td></tr>
+<tr><td><code>Config.Unemployment</code></td><td><code>WeeklyAmount</code> 500, <code>MaxWeeks</code> 12, <code>RequireUnemployed</code>, <code>UnemployedJob</code></td></tr>
+<tr><td><code>Config.DMV</code></td><td><code>RegistrationFee</code> 500, <code>RegistrationDays</code> 30, <code>RequireOwnedVehicle</code>, <code>Ownership</code></td></tr>
+<tr><td><code>Config.Permits</code></td><td><code>Types</code>: <code>hunting</code> 250, <code>fishing</code> 150, <code>weapon</code> 1000 (add your own)</td></tr>
+<tr><td><code>Config.Taxes</code></td><td><code>CitizenWeekly</code>, <code>VehicleWeekly</code>, <code>BusinessWeekly</code>, <code>PropertyWeekly</code>, <code>GraceDays</code>, <code>LateFee</code>, <code>AutoCollect</code>, <code>RequireOnline</code>, <code>CashFallback</code>, <code>SeizeVehicleOnUnpaid</code></td></tr>
+<tr><td><code>Config.Court</code></td><td><code>MaxSentenceMonths</code> 120, <code>ParoleEnabled</code>, <code>DefaultParoleDays</code>, <code>MaxParoleDays</code></td></tr>
+<tr><td><code>Config.Businesses</code>, <code>Config.Housing</code></td><td>Default tax amounts; <code>Housing.AutoDebit</code> collects property payments straight from online owners</td></tr>
+</tbody>
+</table>
+
+<h3>Offices and locations</h3>
+<p>Each entry in <code>Config.Locations</code> spawns a ped and a blip, and its <code>department</code> decides which services that office shows:</p>
+<table>
+<thead><tr><th>Department</th><th>Citizen services</th></tr></thead>
+<tbody>
+<tr><td><code>benefits</code></td><td>Food assistance, unemployment application, claim unemployment benefits</td></tr>
+<tr><td><code>dmv</code></td><td>Vehicle registration</td></tr>
+<tr><td><code>tax</code></td><td>Pay government bills</td></tr>
+<tr><td><code>court</code></td><td>Pay bills (staff-only office, because <code>public = false</code>)</td></tr>
+<tr><td><code>licensing</code></td><td>Permits</td></tr>
+</tbody>
+</table>
+<pre><code>Config.Locations = {
+    { id = 'cityhall', label = 'City Hall', coords = vec4(-545.2, -204.0, 38.2, 208.0),
+      department = 'benefits', ped = 's_m_m_fiboffice_01' },
+    -- add or move offices here
+}</code></pre>
+<p>The <code>/government</code> command shows every enabled service from anywhere near an office. The default coordinates are placeholders next to City Hall, so move them to fit your map.</p>
+
+<h2 id="modules">Modules (turn services off)</h2>
+<p>Set <code>Enabled = false</code> in the matching config table. A disabled module has no menu entries, no staff actions, no citizen event handling and no scheduled work. An office whose services are all disabled is not spawned. Data is kept, so you can switch a module back on later with a resource restart.</p>
+<table>
+<thead><tr><th>Config table</th><th>Turns off</th></tr></thead>
+<tbody>
+<tr><td><code>FoodStamps</code></td><td>Applications, card issuing, the <code>ChargeFoodStamps</code> export, weekly refill, staff review</td></tr>
+<tr><td><code>Unemployment</code></td><td>Applications, claiming, weekly credit, staff review</td></tr>
+<tr><td><code>DMV</code></td><td>Registration and vehicle tax billing</td></tr>
+<tr><td><code>Permits</code></td><td>Permit purchases</td></tr>
+<tr><td><code>Taxes</code></td><td>Bill payment, recurring bills, late fees, suspensions. It also stops business and housing billing.</td></tr>
+<tr><td><code>Court</code></td><td>Sentencing, parole and the staff court menu</td></tr>
+<tr><td><code>Businesses</code>, <code>Housing</code></td><td>Their recurring billing</td></tr>
+</tbody>
+</table>
+<p>To stop a single tax without disabling the module, set its amount to <code>0</code> (for example <code>Config.Taxes.CitizenWeekly = 0</code>).</p>
+
+<h2 id="jobs">Staff Jobs</h2>
+<p>Staff access is based on the player's framework job. <code>Config.Departments</code> lists which jobs run each department:</p>
+<pre><code>benefits  = { jobs = { government = true, socialworker = true } }
+dmv       = { jobs = { government = true, dmv = true } }
+court     = { jobs = { government = true, judge = true } }
+tax       = { jobs = { government = true, taxcollector = true } }
+licensing = { jobs = { government = true } }</code></pre>
+<ol>
+<li>Make sure these jobs exist in your framework's job list, or change the names above to jobs you already use.</li>
+<li><code>minGrade</code> sets the lowest grade allowed in a department (default <code>0</code>).</li>
+<li>Staff open the admin menu with <code>/govadmin</code> or the "Staff menu" entry at their office.</li>
+</ol>
+<p>Each staff action is tied to one department on the server: benefits staff review applications, court staff sentence, and tax staff create bills. A client cannot choose a different department.</p>
+
+<h2 id="database">Database</h2>
+<p><code>sql/install.sql</code> creates these tables:</p>
+<table>
+<thead><tr><th>Table</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>pk_gov_benefits</code></td><td>Food assistance and unemployment status, balances and weeks</td></tr>
+<tr><td><code>pk_gov_vehicles</code></td><td>DMV registrations</td></tr>
+<tr><td><code>pk_gov_tax_bills</code></td><td>Every tax bill, fine and late fee</td></tr>
+<tr><td><code>pk_gov_cases</code></td><td>Court cases, sentences and parole</td></tr>
+<tr><td><code>pk_gov_permits</code></td><td>Issued permits and expiry</td></tr>
+<tr><td><code>pk_gov_audit</code></td><td>Audit log of government and staff actions</td></tr>
+<tr><td><code>pk_gov_businesses</code>, <code>pk_gov_properties</code></td><td>Taxable businesses and properties (see <a href="#taxes">Tax Collection</a>)</td></tr>
+<tr><td><code>pk_gov_state</code></td><td>Markers that stop weekly jobs running twice after a restart</td></tr>
+</tbody>
+</table>
 
 <h2 id="frameworks">Framework Integration</h2>
 <p>
-PK Government is designed with multi-framework support.
-Follow the integration instructions for the framework included
-in your resource release.
+With <code>Config.Framework = 'auto'</code> the resource checks which framework is running, in this order: <code>qbx_core</code>, then <code>qb-core</code>, then <code>es_extended</code>. Set it manually if you run more than one, or to override the result.
 </p>
+<table>
+<thead><tr><th>Framework</th><th>Player identifier</th><th>Vehicle table checked by the DMV</th></tr></thead>
+<tbody>
+<tr><td>QBCore / Qbox</td><td><code>citizenid</code></td><td><code>player_vehicles</code> (<code>citizenid</code>, <code>plate</code>)</td></tr>
+<tr><td>ESX</td><td><code>identifier</code></td><td><code>owned_vehicles</code> (<code>owner</code>, <code>plate</code>)</td></tr>
+</tbody>
+</table>
+<p>If your garage script uses a different table or column names, set them under <code>Config.DMV.Ownership</code>:</p>
+<pre><code>Config.DMV = { ..., Ownership = { table = 'player_vehicles', owner = 'citizenid', plate = 'plate' } }</code></pre>
 
 <h2 id="inventory">Inventory Integration</h2>
 <p>
-Inventory bridge setup will cover supported inventory systems,
-item registration and inventory-specific configuration.
-Consult the release package for confirmed inventory support.
+The food assistance card is an inventory item named <code>pk_foodstamp_card</code> (change it with <code>Config.FoodStamps.CardItem</code>). Add the item to your inventory, copy the icon into its image folder, then confirm <code>Config.Inventory</code>.
 </p>
+<p>The icon is <code>images/pk_foodstamp_card.png</code> (512×512, transparent). <code>images/pk_foodstamp_card_popup.png</code> is the larger version used by the on-screen popup, and stays inside the resource.</p>
+
+<div class="card">
+<h3>qs-inventory (qs-advanced)</h3>
+<p>Add to <code>qs-inventory/shared/items.lua</code> and copy the icon to <code>qs-inventory/html/images/</code>:</p>
+<pre><code>['pk_foodstamp_card'] = { ['name'] = 'pk_foodstamp_card', ['label'] = 'Food Assistance Card', ['weight'] = 0, ['type'] = 'item', ['image'] = 'pk_foodstamp_card.png', ['unique'] = true, ['useable'] = true, ['shouldClose'] = true, ['combinable'] = nil, ['description'] = 'Government-issued food assistance card' },</code></pre>
+<p>Set <code>Config.Inventory = 'qs-inventory'</code> (or leave <code>auto</code>). Using the card runs the framework's usable-item handler, which PK Government registers. Because qs-inventory's export return values are not reliably documented, the resource confirms every add and remove by counting the item afterwards.</p>
+</div>
+
+<div class="card">
+<h3>ox_inventory</h3>
+<p>Add to <code>ox_inventory/data/items.lua</code> and copy the icon to <code>ox_inventory/web/images/</code>:</p>
+<pre><code>['pk_foodstamp_card'] = {
+    label = 'Food Assistance Card', weight = 0, stack = false, close = true,
+    description = 'Government-issued food assistance card',
+    client = { event = 'pk_gov:cardUsed' }
+},</code></pre>
+<p>The <code>client.event</code> line is what opens the card popup.</p>
+</div>
+
+<div class="card">
+<h3>QBCore / Qbox with qb-inventory</h3>
+<p>Add to <code>qb-core/shared/items.lua</code> (Qbox: your <code>items</code> definition) and copy the icon to your inventory's image folder:</p>
+<pre><code>['pk_foodstamp_card'] = { name = 'pk_foodstamp_card', label = 'Food Assistance Card', weight = 0, type = 'item', image = 'pk_foodstamp_card.png', unique = true, useable = true, shouldClose = true, description = 'Government-issued food assistance card' },</code></pre>
+</div>
+
+<div class="card">
+<h3>ESX</h3>
+<pre><code>INSERT INTO items (name, label, weight) VALUES ('pk_foodstamp_card', 'Food Assistance Card', 0);</code></pre>
+</div>
+
+<h3>Card popup</h3>
+<p>When a player uses the card, a popup shows the card art, their name, balance and status for a few seconds. The popup needs the <code>html/</code> and <code>images/</code> folders to stay inside the resource (they are listed in <code>fxmanifest.lua</code>).</p>
+
+<h2 id="integrations">Integrations</h2>
+<div class="card">
+<h3>nn_banking</h3>
+<p>With <code>Config.Banking = 'auto'</code>, the resource uses nn_banking whenever it is running. Bank charges and payouts (taxes, registration, permits, unemployment) go through nn_banking's <code>RemoveMoney</code> and <code>AddMoney</code> exports, so they show in its transaction history, and the bank balance is read with <code>GetBalance</code>. Cash always uses the framework.</p>
+<ul>
+<li>Start <code>nn_banking</code> before <code>pk_government</code>.</li>
+<li>A player needs an nn_banking account to pay from the bank. Without one, the payment falls through to cash if <code>Config.Taxes.CashFallback</code> is on.</li>
+<li>Set <code>Config.Banking = 'framework'</code> to ignore nn_banking.</li>
+<li>Government bills are kept in PK Government's own tables and are not pushed into nn_banking's bill list.</li>
+</ul>
+<div class="note">After installing, make one test payment and confirm the right balance moves, because it depends on how nn_banking is set up on your server.</div>
+</div>
+<div class="card">
+<h3>JG Dealerships</h3>
+<p>JG Dealerships stores owned vehicles in your framework's vehicle table, which is the table the DMV checks. Vehicles bought there can be registered at the DMV with no extra setup. Plates are matched with surrounding spaces removed.</p>
+<ul>
+<li>If your install uses a different table or columns, set <code>Config.DMV.Ownership</code> (see <a href="#frameworks">Framework Integration</a>).</li>
+<li>JG Dealerships does not document a purchase event, so a vehicle is not registered automatically when it is bought. The player registers it at the DMV.</li>
+<li>Financed vehicles are treated like any other owned vehicle.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Jail and police scripts</h3>
+<p>Court sentences fire server events your jail script can listen to. See <a href="#exports">Exports &amp; Events</a>.</p>
+</div>
 
 <h2 id="taxes">Tax Collection</h2>
 <p>
-PK Government includes configurable tax collection behavior.
-The planned collection priority is bank first, with cash as a
-fallback. Exact tax types and configuration options will be
-documented against the released version.
+Players pay from the bank first, then cash, following <code>Config.Payment.Order</code>. Turn the cash fallback off with <code>Config.Taxes.CashFallback = false</code>.
 </p>
+<ul>
+<li><strong>Weekly run:</strong> on <code>Config.Scheduler.TaxDay</code>, after 03:00 server time, bills are created for citizens, registered vehicles, businesses and properties. Each bill is due in 7 days. A saved marker and a unique period key mean a restart cannot create duplicate bills.</li>
+<li><strong>Citizens:</strong> by default only players who are online during the run are billed. Set <code>Config.Taxes.RequireOnline = false</code> to bill every character in your framework's table, including inactive ones.</li>
+<li><strong>Late fees:</strong> every <code>Scheduler.IntervalMinutes</code>, a bill that is more than <code>GraceDays</code> overdue gets <code>LateFee</code> added once.</li>
+<li><strong>Vehicle suspension:</strong> with <code>SeizeVehicleOnUnpaid = true</code>, a vehicle with an overdue tax bill has its registration suspended and the DMV refuses re-registration until it is paid. The resource also fires <code>pk_gov:vehicleSuspended</code> so your garage or impound script can act.</li>
+<li><strong>Property payments:</strong> with <code>Housing.AutoDebit = true</code>, an owner who is online when the bill is created is charged automatically. Offline owners pay from the menu.</li>
+<li><strong>Fines:</strong> staff can create one-off bills from the staff menu.</li>
+</ul>
+<h3>Businesses and properties</h3>
+<p>Businesses and properties are billed from two tables that you fill from your own business and housing setup:</p>
+<pre><code>INSERT INTO pk_gov_businesses (owner_identifier, business_name, tax_amount) VALUES ('ABC12345', 'Los Santos Customs', 500);
+INSERT INTO pk_gov_properties (owner_identifier, property_name, tax_amount) VALUES ('ABC12345', '12 Vinewood Hills', 350);</code></pre>
+<p><code>owner_identifier</code> is the player's citizenid (QB/Qbox) or identifier (ESX). Set <code>active</code> to <code>0</code> to stop billing a row.</p>
 
-<h2 id="exports">Exports & Events</h2>
-<p>
-Export names, event names, parameters and examples will be
-published after verification against the actual resource.
-</p>
+<h3>Weekly benefits</h3>
+<p>On <code>Config.Scheduler.BenefitDay</code>, after 04:00 server time, approved food assistance balances are topped up by <code>WeeklyAmount</code> (up to <code>MaxBalance</code>) and approved unemployment claims are credited <code>WeeklyAmount</code> to a claimable balance, up to <code>MaxWeeks</code>. Players claim it at the Benefits Office and it is paid to their bank, which also works for players who were offline when it accrued.</p>
+
+<h2 id="exports">Exports &amp; Events</h2>
+<h3>Server export</h3>
+<p><code>ChargeFoodStamps</code> lets a shop or restaurant script take payment from a player's food assistance balance. It returns <code>true</code> only if the player has the card, an approved application and enough balance, and the item is on the <code>AllowedItems</code> whitelist.</p>
+<pre><code>-- server side
+local paid = exports['pk_government']:ChargeFoodStamps(source, 'bread', 5)
+if paid then
+    -- give the item
+else
+    -- fall back to a normal payment
+end</code></pre>
+<h3>Events your scripts can listen to (server side)</h3>
+<table>
+<thead><tr><th>Event</th><th>Arguments</th><th>When</th></tr></thead>
+<tbody>
+<tr><td><code>pk_gov:applySentence</code></td><td><code>targetSource, sentenceMonths, parole, caseId</code></td><td>Court staff sentence a player. Hook your jail script here.</td></tr>
+<tr><td><code>pk_gov:paroleRevoked</code></td><td><code>targetSource</code></td><td>A parole case is revoked</td></tr>
+<tr><td><code>pk_gov:vehicleSuspended</code></td><td><code>identifier, plate</code></td><td>A registration is suspended for unpaid tax</td></tr>
+</tbody>
+</table>
+<pre><code>AddEventHandler('pk_gov:applySentence', function(target, months, parole, caseId)
+    -- jail the player with your own jail resource, for example:
+    -- exports['your_jail']:Jail(target, months)
+end)</code></pre>
+<p>PK Government does not guess a jail API, because jail resources differ. Until you listen to this event, sentences are saved as court cases only.</p>
+<h3>Commands</h3>
+<table>
+<thead><tr><th>Command</th><th>Who</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>/government</code></td><td>Everyone, near an office</td><td>Opens the citizen menu</td></tr>
+<tr><td><code>/govadmin</code></td><td>Staff of any department</td><td>Opens the staff menu</td></tr>
+</tbody>
+</table>
+<p>The command names can be changed in <code>Config.Commands</code>. The <code>pk_gov:*</code> client-to-server events are internal and validated on the server, so other scripts should not trigger them.</p>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 <div class="note">
@@ -148,9 +455,42 @@ Check framework settings, inventory bridge configuration,
 database connectivity and resource start order when diagnosing
 installation problems.
 </div>
+<table>
+<thead><tr><th>Problem</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td>Console shows SQL errors or "table doesn't exist"</td><td>Run <code>sql/install.sql</code> on the same database <code>oxmysql</code> uses, then restart</td></tr>
+<tr><td>Nothing happens, "must be at a government office"</td><td>Stand within <code>Config.Interaction.ServerDistance</code> of an office, enable OneSync, or set <code>RequireNearby = false</code></td></tr>
+<tr><td>No peds or blips</td><td>Services for that office may be disabled (see <a href="#modules">Modules</a>), or <code>Config.Locations</code> is empty; check <code>Config.Blips</code></td></tr>
+<tr><td>No target option on peds</td><td>Start <code>ox_target</code> or <code>qb-target</code> before <code>pk_government</code>; otherwise use the <code>[E]</code> prompt</td></tr>
+<tr><td>Staff menu does not open</td><td>The player's job must be listed in <code>Config.Departments</code> and meet <code>minGrade</code></td></tr>
+<tr><td>Card not issued when approving</td><td>The item must exist in your inventory, <code>Config.Inventory</code> must match, and the player needs inventory space. A failed issue reverts the approval.</td></tr>
+<tr><td>Card popup does not show</td><td>Check the item is usable, the ox_inventory <code>client.event</code> line, and that <code>html/</code> and <code>images/</code> are in the resource</td></tr>
+<tr><td>"Vehicle could not be verified as yours"</td><td>Set <code>Config.DMV.Ownership</code> to your garage table and columns</td></tr>
+<tr><td>Bank payment fails with nn_banking</td><td>The player needs an nn_banking account; check <code>Config.Banking</code> and that <code>nn_banking</code> starts first</td></tr>
+<tr><td>Players are not being billed</td><td>Check <code>Taxes.Enabled</code>, <code>AutoCollect</code>, that <code>TaxDay</code> has come (after 03:00), and that players were online (see <code>RequireOnline</code>)</td></tr>
+<tr><td>Sentences do nothing in game</td><td>Listen to <code>pk_gov:applySentence</code> from your jail script</td></tr>
+</tbody>
+</table>
+<p>Turn on <code>Config.Debug</code> while testing, and read the audit log table <code>pk_gov_audit</code> to see what was done and by whom.</p>
 <p>For assistance, contact PK Scripts Development through the official support channels.</p>
 <footer>© 2026 PK Scripts Development. All rights reserved.</footer>
 </main>
 </div>
+<script>
+// highlight the sidebar link of the section being read
+(function () {
+    var links = [].slice.call(document.querySelectorAll('aside a[href^="#"]'));
+    var map = links.map(function (a) { return [a, document.getElementById(a.getAttribute('href').slice(1))]; }).filter(function (p) { return p[1]; });
+    if (!map.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (l) { l.classList.remove('active'); });
+            map.forEach(function (p) { if (p[1] === e.target) p[0].classList.add('active'); });
+        });
+    }, { rootMargin: '-80px 0px -65% 0px' });
+    map.forEach(function (p) { io.observe(p[1]); });
+})();
+</script>
 </body>
 </html>
