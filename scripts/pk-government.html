@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PK Government | PK Scripts Documentation</title>
+<style>
+:root{--bg:#0b0e14;--panel:#111722;--text:#e8edf5;--muted:#98a5b8;--accent:#35c9e8;--border:#263244}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#0e131d;border-bottom:1px solid var(--border)}
+.logo{font-size:21px;font-weight:800}.logo span{color:var(--accent)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 68px)}
+aside{padding:30px 22px;border-right:1px solid var(--border);background:#0e131d}
+aside h4{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin:25px 0 12px}
+aside a{display:block;padding:10px 12px;border-radius:6px;font-size:14px;color:var(--muted)}
+aside a:hover,aside a.active{background:#172633;color:var(--accent)}
+main{max-width:1000px;width:100%;padding:55px 7%}
+.tag{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:1px}
+h1{font-size:42px;margin:15px 0}h2{font-size:23px;margin-top:45px}
+p,li{color:var(--muted);line-height:1.8}
+.card{padding:22px;background:var(--panel);border:1px solid var(--border);border-radius:9px;margin:20px 0}
+pre{background:#080c12;border:1px solid var(--border);border-radius:8px;padding:18px;overflow-x:auto;color:#8ee6f5}
+code{font-family:Consolas,monospace}
+.note{border-left:3px solid var(--accent);padding:12px 17px;background:#11202b;color:var(--muted);margin:20px 0}
+footer{border-top:1px solid var(--border);padding:20px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--border)}main{padding:35px 22px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="../index.html">PK <span>SCRIPTS</span></a>
+<a href="../index.html">← Documentation Home</a>
+</header>
+<div class="layout">
+<aside>
+<h4>PK GOVERNMENT</h4>
+<a class="active" href="#overview">Overview</a>
+<a href="#features">Features</a>
+<a href="#requirements">Requirements</a>
+<a href="#installation">Installation</a>
+<a href="#configuration">Configuration</a>
+<a href="#frameworks">Frameworks</a>
+<a href="#inventory">Inventory Integration</a>
+<a href="#taxes">Tax Collection</a>
+<a href="#exports">Exports & Events</a>
+<a href="#troubleshooting">Troubleshooting</a>
+<h4>OTHER RESOURCES</h4>
+<a href="pk-notify.html">PK Notify</a>
+<a href="pk-textui.html">PK TextUI</a>
+<a href="pk-nexus.html">PK Nexus</a>
+<a href="pk-sportsbook.html">PK Sportsbook</a>
+<a href="pk-dragstrip.html">PK Drag Strip</a>
+<a href="pk-vehicle-lifts.html">PK Vehicle Lift Kits</a>
+</aside>
+<main>
+<span class="tag">PK SCRIPTS DEVELOPMENT</span>
+<h1>PK Government</h1>
+<p>
+Welcome to the official PK Government documentation.
+This guide covers installation, configuration, government
+management and supported integrations.
+</p>
+<div class="card">
+<strong>Resource:</strong> PK Government<br><br>
+<strong>Developer:</strong> PK Scripts Development<br><br>
+<strong>Platform:</strong> FiveM<br><br>
+<strong>Framework:</strong> Multi-framework<br><br>
+<strong>Target support:</strong> ox_target / qb-target<br><br>
+<strong>Inventory:</strong> Multiple inventory bridges<br><br>
+<strong>Version:</strong> To be confirmed
+</div>
+
+<h2 id="overview">Overview</h2>
+<p>
+PK Government is a government management resource developed
+by PK Scripts for FiveM roleplay servers. This documentation
+provides server owners with setup and integration guidance.
+</p>
+
+<h2 id="features">Features</h2>
+<ul>
+<li>Government system documentation</li>
+<li>Multi-framework architecture</li>
+<li>Third-eye integration documentation</li>
+<li>Multiple inventory integration guidance</li>
+<li>Tax collection configuration guidance</li>
+<li>Installation and troubleshooting instructions</li>
+</ul>
+
+<h2 id="requirements">Requirements</h2>
+<div class="card">
+<p>Install the dependencies included with your purchased resource. Confirm the supported versions against the release package.</p>
+</div>
+
+<h2 id="installation">Installation</h2>
+<ol>
+<li>Back up your server and database.</li>
+<li>Extract PK Government into your resources directory.</li>
+<li>Import the supplied SQL file into your database, if included.</li>
+<li>Configure the framework and integration settings.</li>
+<li>Configure the resource start order.</li>
+<li>Restart your server and review the console.</li>
+</ol>
+<pre><code># Example resource start entry
+ensure pk-government</code></pre>
+
+<h2 id="configuration">Configuration</h2>
+<p>
+Configure the resource using its supplied configuration files.
+Available options and their exact values will be documented
+after source review.
+</p>
+
+<h2 id="frameworks">Framework Integration</h2>
+<p>
+PK Government is designed with multi-framework support.
+Follow the integration instructions for the framework included
+in your resource release.
+</p>
+
+<h2 id="inventory">Inventory Integration</h2>
+<p>
+Inventory bridge setup will cover supported inventory systems,
+item registration and inventory-specific configuration.
+Consult the release package for confirmed inventory support.
+</p>
+
+<h2 id="taxes">Tax Collection</h2>
+<p>
+PK Government includes configurable tax collection behavior.
+The planned collection priority is bank first, with cash as a
+fallback. Exact tax types and configuration options will be
+documented against the released version.
+</p>
+
+<h2 id="exports">Exports & Events</h2>
+<p>
+Export names, event names, parameters and examples will be
+published after verification against the actual resource.
+</p>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="note">
+Check framework settings, inventory bridge configuration,
+database connectivity and resource start order when diagnosing
+installation problems.
+</div>
+<p>For assistance, contact PK Scripts Development through the official support channels.</p>
+<footer>© 2026 PK Scripts Development. All rights reserved.</footer>
+</main>
+</div>
+</body>
+</html>
