@@ -68,6 +68,12 @@ pre code { background: none; padding: 0; color: inherit; }
 
 footer { border-top: 1px solid var(--border); margin-top: 50px; padding: 22px; text-align: center; color: var(--muted); font-size: 13px; }
 
+
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--muted); }
+th { color: var(--accent); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; background: rgba(var(--accent-rgb), .06); }
+td:first-child { white-space: nowrap; }
+@media (max-width: 800px) { table { display: block; overflow-x: auto; } }
 @media (max-width: 800px) {
     header { position: static; }
     .layout { grid-template-columns: 1fr; }
@@ -93,6 +99,7 @@ footer { border-top: 1px solid var(--border); margin-top: 50px; padding: 22px; t
     <a href="#features">Features</a>
     <a href="#requirements">Requirements</a>
     <a href="#installation">Installation</a>
+    <a href="#usage">How to use it</a>
     <a href="#configuration">Configuration</a>
     <a href="#integrations">Integrations</a>
     <a href="#troubleshooting">Troubleshooting</a>
@@ -111,102 +118,216 @@ footer { border-top: 1px solid var(--border); margin-top: 50px; padding: 22px; t
 <div class="eyebrow">PK Scripts Documentation</div>
 <h1>PK Sportsbook</h1>
 <p class="subtitle">
-    A sportsbook system for FiveM servers, designed to bring betting,
-    competition, and additional entertainment into your city.
+    A player-run sportsbook for FiveM. One player runs the book, sets the lines and pays out the
+    winners. Everyone else watches the real game and bets in the city, from a menu or from an lb-phone app.
 </p>
-
-<div class="notice">
-    Documentation foundation: exact commands, configuration options,
-    dependencies, and supported betting features will be added after
-    reviewing the current resource files.
-</div>
 
 <section id="overview">
 <h2>Overview</h2>
 <p>
-    PK Sportsbook is a FiveM resource intended to provide an in-city
-    sportsbook experience. This documentation will cover installation,
-    configuration, integrations, and troubleshooting.
+    A <strong>bookie</strong> creates events (a game, fight or race), adds the teams or racers, publishes them,
+    locks betting when the real game starts, and picks the winner to pay out. <strong>Players</strong> only see
+    published events and their own bets, and every bet shows exactly what they would win after the bookie's fee.
+    Only the bookie can see who bet on what.
 </p>
 <div class="card">
     <h3>Resource Information</h3>
     <p><strong>Developer:</strong> PK Scripts Development</p>
-    <p><strong>Resource:</strong> PK Sportsbook</p>
+    <p><strong>Resource:</strong> PK Sportsbook (folder name <code>PK_sportsbook</code>)</p>
     <p><strong>Platform:</strong> FiveM</p>
-    <p><strong>Framework:</strong> To be confirmed for this release</p>
+    <p><strong>Frameworks:</strong> QBCore, Qbox, ESX, standalone</p>
+    <p><strong>Storage:</strong> MySQL through oxmysql</p>
+    <p><strong>Payments:</strong> bank account only, never cash</p>
 </div>
 </section>
 
 <section id="features">
 <h2>Features</h2>
-<p>
-    The following section will be updated to match the features actually
-    included in the released resource.
-</p>
 <ul>
-    <li>Sportsbook betting experience.</li>
-    <li>In-city player interaction.</li>
-    <li>Configurable resource settings.</li>
-    <li>Framework and payment integration details to be documented.</li>
+    <li>Bookie-run events with teams or racers, odds and a bookie fee.</li>
+    <li>Fixed odds (decimal, American or fractional display) and pool betting.</li>
+    <li>Payout preview before every bet, including the bookie's fee.</li>
+    <li>Bookie dashboard with every bet, totals, worst-case result per outcome, lock, void and settle.</li>
+    <li>Fees paid into a society or business account, which also covers fixed-odds payouts.</li>
+    <li>Offline winners are paid when they next log in.</li>
+    <li>Leaderboard and bet history for every player.</li>
+    <li>lb-phone app, plus a full-screen menu with a command or keybind.</li>
+    <li>Private staff log and public announcement channel on Discord.</li>
+    <li>Crash-safe settlement: a restart can never lose or double a payout.</li>
 </ul>
 </section>
 
 <section id="requirements">
 <h2>Requirements</h2>
-<p>
-    Confirm the dependencies included with your version before installing.
-    Do not assume optional integrations are required.
-</p>
 <ul>
-    <li>FiveM server.</li>
-    <li>Compatible framework and dependencies, as specified by your release.</li>
-    <li>Database setup, if required by your release.</li>
+    <li>A FiveM server with <strong>oxmysql</strong> (required).</li>
+    <li>QBCore, Qbox or ESX, or run standalone and connect your own bank in <code>config.lua</code>.</li>
+    <li><strong>lb-phone</strong> for the phone app (optional).</li>
+    <li>A banking resource for the society account (optional): nn_banking, Renewed-Banking, qb-banking, qb-management or esx_addonaccount.</li>
 </ul>
+<div class="note">Download PK Sportsbook from <a href="https://keymaster.fivem.net">CFX Keymaster</a>. Do not use any other source.</div>
 </section>
 
 <section id="installation">
 <h2>Installation</h2>
 
-<h3>1. Download</h3>
-<p>Download PK Sportsbook from your official PK Scripts product page.</p>
+<h3>1. Extract</h3>
+<p>Put the <code>PK_sportsbook</code> folder in your server's <code>resources</code> directory. Keep the folder name exactly <code>PK_sportsbook</code>, capital letters included.</p>
 
-<h3>2. Extract</h3>
-<p>Extract the resource folder into your server's resources directory.</p>
+<h3>2. Add it to server.cfg</h3>
+<p>The order matters. oxmysql, your framework and lb-phone must start before the sportsbook.</p>
+<pre>ensure oxmysql
+ensure qb-core        # or qbx_core / es_extended
+ensure lb-phone       # optional
+ensure PK_sportsbook</pre>
 
-<h3>3. Configure</h3>
-<p>Review the supplied configuration files and adjust the settings supported by your version.</p>
+<h3>3. Permissions</h3>
+<pre># server administrators (can manage every event)
+add_ace identifier.license:YOURLICENSE sportsbook.admin allow
 
-<h3>4. Start the resource</h3>
-<pre>ensure pk_sportsbook</pre>
+# optional: make a whole group bookies
+add_ace group.bookie sportsbook.bookie allow</pre>
+
+<h3>4. Choose your bookies</h3>
+<p>Any one of these makes a player a bookie:</p>
+<ul>
+    <li>A job listed in <code>Config.BookieJobs</code>, for example <code>{ 'bookie' }</code>.</li>
+    <li>An identifier listed in <code>Config.BookieIdentifiers</code>.</li>
+    <li>The ACE permission <code>sportsbook.bookie</code>.</li>
+    <li>An admin runs <code>/addbookie [server id]</code> in game.</li>
+</ul>
+
+<h3>5. Start the server</h3>
+<p>The database tables are created automatically. Look for this in the console:</p>
+<pre>[sportsbook] ready. framework=qb, account=bank, events=0, storage=mysql</pre>
 
 <div class="notice">
-    Use the actual resource folder name supplied in your download.
-    The example above must be changed if your folder has a different name.
+    <strong>Upgrading from an older version?</strong> Leave your old <code>data.json</code> in the folder for the first start.
+    It is imported into the database once and kept as <code>data.migrated.json</code>. You can delete <code>data.json</code> afterwards.
+</div>
+</section>
+
+<section id="usage">
+<h2>How to use it</h2>
+
+<h3>Bookie</h3>
+<ol>
+    <li>Open the book and go to the <strong>Manage</strong> tab.</li>
+    <li>Create an event, add the teams or racers, and set the odds (fixed odds) or the fee.</li>
+    <li><strong>Publish</strong> it. Players can see it and bet now.</li>
+    <li><strong>Lock</strong> betting when the real game starts.</li>
+    <li>When it ends, pick the <strong>winner</strong>. Winners are paid and the fee goes to your society account.</li>
+</ol>
+<p>A bookie must lock betting before declaring a winner, cannot rename outcomes after publishing, and cannot reopen a locked event. Administrators can do all three.</p>
+
+<h3>Players</h3>
+<p>Open the book with <code>/sportsbook</code>, the keybind, or the phone app. Pick an outcome, enter a stake, and the bet slip shows what you would win. Bets are taken from the bank. Winnings are paid to the bank.</p>
+
+<h3>Payouts</h3>
+<div class="card">
+    <h3>Fixed odds</h3>
+    <p>Winnings = odds &times; stake, and the bookie's fee comes out of the winnings only. Losing stakes are not refunded. If winners are owed more than was bet, the society account covers the difference.</p>
+</div>
+<div class="card">
+    <h3>Pool</h3>
+    <p>Everything bet is pooled and split among the winners by stake, minus the bookie's fee. The fee is capped at <code>Config.MaxFeeOfLosses</code>% of the stakes that were lost, so winners always profit. If everyone picked the winner there is nothing to win, so every bet is refunded. If nobody picked the winner the whole pool is the bookie's fee, or everyone is refunded if <code>Config.RefundWhenNobodyWins</code> is true.</p>
 </div>
 </section>
 
 <section id="configuration">
 <h2>Configuration</h2>
-<p>
-    Configuration documentation will be expanded after reviewing the
-    resource's actual config files.
-</p>
-<div class="card">
-    <h3>Configuration Reference</h3>
-    <p>Framework selection: Pending source review.</p>
-    <p>Betting settings: Pending source review.</p>
-    <p>Payment handling: Pending source review.</p>
-    <p>Database settings: Pending source review.</p>
-    <p>Permissions: Pending source review.</p>
-</div>
+<p>Two files hold your settings: <code>config.lua</code> (shared) and <code>server_config.lua</code> (server only, keep your Discord webhooks here).</p>
+
+<h3>config.lua</h3>
+<table>
+<thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>Config.Framework</code></td><td><code>'auto'</code></td><td><code>auto</code>, <code>qbx</code>, <code>qb</code>, <code>esx</code> or <code>standalone</code>.</td></tr>
+<tr><td><code>Config.Currency</code></td><td><code>'$'</code></td><td>Symbol shown in the UI.</td></tr>
+<tr><td><code>Config.Command</code></td><td><code>'sportsbook'</code></td><td>Chat command that opens the book.</td></tr>
+<tr><td><code>Config.OpenKey</code></td><td><code>''</code></td><td>Optional default keybind, for example <code>'F7'</code>.</td></tr>
+<tr><td><code>Config.BookieJobs</code></td><td><code>{}</code></td><td>Jobs whose members are bookies.</td></tr>
+<tr><td><code>Config.BookieIdentifiers</code></td><td><code>{}</code></td><td>Character IDs or licenses that are bookies.</td></tr>
+<tr><td><code>Config.BookieCanBetOnOwnEvents</code></td><td><code>false</code></td><td>Lets a bookie bet on their own events.</td></tr>
+<tr><td><code>Config.Sports</code></td><td>list</td><td>Sports offered in the event form.</td></tr>
+<tr><td><code>Config.MinBet</code> / <code>MaxBet</code></td><td>10 / 250000</td><td>Limits a bookie may set for an event.</td></tr>
+<tr><td><code>Config.DefaultFee</code> / <code>MaxFee</code></td><td>5.0 / 25.0</td><td>Bookie fee, in percent.</td></tr>
+<tr><td><code>Config.FixedOdds</code></td><td><code>true</code></td><td><code>false</code> = pool only, so payouts can never exceed what was bet.</td></tr>
+<tr><td><code>Config.MaxFeeOfLosses</code></td><td><code>50</code></td><td>The pool fee never takes more than this % of the lost stakes.</td></tr>
+<tr><td><code>Config.RefundWhenNobodyWins</code></td><td><code>false</code></td><td>Refund everyone when nobody backed the winner.</td></tr>
+<tr><td><code>Config.MaxOdds</code></td><td>100.0</td><td>Highest decimal odds a bookie can set.</td></tr>
+<tr><td><code>Config.MaxOptions</code></td><td>20</td><td>Outcomes per event.</td></tr>
+<tr><td><code>Config.MaxActiveEventsPerBookie</code></td><td>25</td><td>Open events per bookie.</td></tr>
+<tr><td><code>Config.MaxBetsPerPlayerPerEvent</code></td><td>25</td><td>Bets one player can place on one event.</td></tr>
+<tr><td><code>Config.ShowFinishedForHours</code></td><td>24</td><td>How long finished events stay visible.</td></tr>
+<tr><td><code>Config.Leaderboard</code></td><td>table</td><td><code>enabled</code>, <code>showNames</code>, <code>size</code>, <code>minBets</code>.</td></tr>
+<tr><td><code>Config.Phone</code></td><td>table</td><td><code>enabled</code>, <code>resource</code>, <code>appName</code>, <code>defaultApp</code>.</td></tr>
+</tbody>
+</table>
+
+<h3>server_config.lua</h3>
+<table>
+<thead><tr><th>Section</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>ServerConfig.Database</code></td><td><code>prefix</code> for the table names (default <code>pk_sportsbook_</code>).</td></tr>
+<tr><td><code>ServerConfig.Society</code></td><td>Where fees go. See <a href="#integrations">Integrations</a>.</td></tr>
+<tr><td><code>ServerConfig.Discord</code></td><td>Private staff log. Every log type can have its own webhook.</td></tr>
+<tr><td><code>ServerConfig.Announce</code></td><td>Public channel for players: new events, betting closed, results, cancellations. It never shows who bet or how much. Set <code>roleId</code> to ping a role on new events.</td></tr>
+</tbody>
+</table>
+
+<h3>Commands</h3>
+<table>
+<thead><tr><th>Command</th><th>Who</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/sportsbook</code></td><td>Everyone</td><td>Opens the book.</td></tr>
+<tr><td><code>/sportsbookphone</code></td><td>Everyone</td><td>Re-registers the phone app and shows the result on screen.</td></tr>
+<tr><td><code>/sportsbookclose</code></td><td>Everyone</td><td>Force-closes the book if the screen ever freezes.</td></tr>
+<tr><td><code>/addbookie [id]</code></td><td>Admin</td><td>Makes a player a bookie.</td></tr>
+<tr><td><code>/removebookie [id]</code></td><td>Admin</td><td>Removes a bookie.</td></tr>
+</tbody>
+</table>
+<p>Other resources can open the book with <code>exports['PK_sportsbook']:open()</code>.</p>
 </section>
 
 <section id="integrations">
 <h2>Integrations</h2>
-<p>
-    Supported framework, inventory, banking, targeting, and notification
-    integrations will be documented here once verified against the release.
-</p>
+
+<h3>Frameworks</h3>
+<p>QBCore, Qbox and ESX are detected automatically. For a standalone server, set the bank hooks at the bottom of <code>config.lua</code>:</p>
+<pre>Config.Custom = {
+    getBalance  = function(src, account) return ... end,
+    removeMoney = function(src, account, amount, reason) return true end,
+    addMoney    = function(src, account, amount, reason) return true end,
+    addSociety    = function(name, amount, reason, src) return true end,  -- optional
+    removeSociety = function(name, amount, reason, src) return true end,  -- optional
+}</pre>
+
+<h3>Society / business account</h3>
+<p>Bookie fees, and the losing stakes of fixed-odds events, are paid into a society account instead of the bookie's own bank. When a fixed-odds event owes winners more than was bet, the same account pays the difference. It is detected automatically: nn_banking, Renewed-Banking, qb-banking, qb-management or esx_addonaccount.</p>
+<pre>ServerConfig.Society = {
+    enabled = true,
+    account = '',                  -- society name or account number
+    accounts = { bookie = '' },    -- or map a job to an account
+    resource = 'auto',
+    fallbackToBookie = true,
+}</pre>
+<ul>
+    <li>Leave <code>account</code> empty to use the bookie's own job name, or the job's entry in <code>accounts</code>.</li>
+    <li>With <code>fallbackToBookie = true</code>, a failed society payment goes to the bookie's bank instead of being lost. With it off, an event that the society cannot cover cannot be settled.</li>
+</ul>
+<div class="note">
+    <strong>nn_banking:</strong> create a <strong>business account</strong> in nn_banking first, give your bookies access to it,
+    and put its account number (for example <code>NN-1234-5678</code>) in <code>account</code>. nn_banking only moves money
+    through an online player who has access to the account, so the bookie must be online when settling.
+    Put money in the account before running fixed-odds events.
+</div>
+
+<h3>lb-phone</h3>
+<p>The app registers itself each time the resource starts. You do not need to edit lb-phone's config. Players install <strong>Sportsbook</strong> from the phone's App Store, or set <code>defaultApp = true</code> in <code>Config.Phone</code> to put it on every phone. lb-phone must start before PK_sportsbook.</p>
+
+<h3>Discord</h3>
+<p>Put webhook URLs in <code>server_config.lua</code>. Use a private channel for <code>ServerConfig.Discord</code> and a public channel for <code>ServerConfig.Announce</code>.</p>
 </section>
 
 <section id="troubleshooting">
@@ -214,31 +335,49 @@ footer { border-top: 1px solid var(--border); margin-top: 50px; padding: 22px; t
 
 <h3>Resource does not start</h3>
 <ul>
-    <li>Confirm the resource folder is in the correct directory.</li>
-    <li>Check the server console for missing dependencies.</li>
-    <li>Verify the resource name in your server configuration.</li>
+    <li>The folder must be named exactly <code>PK_sportsbook</code>.</li>
+    <li>oxmysql must be installed and started before this resource.</li>
+    <li>Check the console for a missing dependency.</li>
 </ul>
 
 <h3>Database errors</h3>
 <ul>
-    <li>Check whether the release includes SQL files.</li>
-    <li>Confirm your database connection is working.</li>
-    <li>Review the server console for the specific SQL error.</li>
+    <li><code>DATABASE ERROR, the sportsbook is disabled</code> means oxmysql could not be reached or the tables could not be created. Check your database connection and that the database user can create tables.</li>
+    <li><code>DATABASE WRITE FAILED</code> means a write was rejected. Bets are refused without charging players, and the change is retried on the next save.</li>
+    <li>Do not run two servers against the same tables.</li>
 </ul>
 
-<h3>Features are not working</h3>
+<h3>The phone app does not show up</h3>
 <ul>
-    <li>Review the resource configuration.</li>
-    <li>Check for dependency errors.</li>
-    <li>Look for client and server errors in the console.</li>
+    <li>Make sure lb-phone starts before PK_sportsbook, then restart the sportsbook.</li>
+    <li>Type <code>/sportsbookphone</code> in game. It tells you whether the app registered or why lb-phone refused it.</li>
+    <li>Look in the phone's App Store unless <code>defaultApp = true</code>.</li>
+</ul>
+
+<h3>The screen is stuck open</h3>
+<p>Type <code>/sportsbookclose</code>.</p>
+
+<h3>Winners were not paid</h3>
+<ul>
+    <li>Winnings are paid to the bank. Offline winners are paid the next time they open the book or log in.</li>
+    <li>If a society cannot be paid, check <code>ServerConfig.Society</code> and the console. With <code>fallbackToBookie = true</code> the fee goes to the bookie's bank instead.</li>
+    <li>For nn_banking the bookie needs access to the business account and must be online when settling.</li>
+</ul>
+
+<h3>A player cannot bet</h3>
+<ul>
+    <li>The event must be published and not locked.</li>
+    <li>The stake must be within the event's minimum and maximum, and the player needs enough money in the bank.</li>
+    <li>Bookies cannot bet on their own events unless <code>Config.BookieCanBetOnOwnEvents</code> is true.</li>
 </ul>
 </section>
 
 <footer>
-    © 2026 PK Scripts Development. All rights reserved.
+    &copy; 2026 PK Scripts Development. All rights reserved.
 </footer>
 
 </main>
+
 </div>
 <script>
 // highlight the sidebar link of the section being read
