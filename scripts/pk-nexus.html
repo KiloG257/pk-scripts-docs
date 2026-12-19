@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PK Nexus | PK Scripts Documentation</title>
+<meta name="description" content="Install and configure PK Nexus for your Discord server. Guides for tickets, moderation, automated backlogs, announcements, live alerts and Premium.">
 <style>
 :root {
     --accent: #19d3ff; --accent-rgb: 25, 211, 255; --accent2: #2f7dff; --accent2-rgb: 47, 125, 255;
@@ -16,207 +16,389 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body { margin: 0; color: var(--text); font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.7; min-height: 100vh;
     background: linear-gradient(rgba(var(--accent-rgb), .035) 1px, transparent 1px) 0 0 / 100% 28px, var(--bg); }
 a { color: inherit; text-decoration: none; }
-main a:not(.btn) { color: var(--accent); } main a:hover { text-decoration: underline; }
+main a:not(.btn) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 ::selection { background: rgba(var(--accent-rgb), .35); }
-::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), .5); border-radius: 4px; } ::-webkit-scrollbar-track { background: #070d18; }
-
 .pk-mark { display: inline-block; font-family: Roboto, "Segoe UI", sans-serif; font-weight: 900; font-style: italic; letter-spacing: -1px; font-size: 21px;
     padding: 3px 8px 3px 4px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), .45);
     background: linear-gradient(90deg, #fff 0 52%, var(--accent) 52% 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
     filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), .6)); }
-
-header { position: sticky; top: 0; z-index: 10; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 7%;
+header { position: sticky; top: 0; z-index: 10; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 7%;
     background: linear-gradient(180deg, #0a1a2b, #050a14); border-bottom: 1px solid var(--border);
     box-shadow: 0 1px 0 rgba(var(--accent-rgb), .25), 0 10px 30px rgba(0, 0, 0, .35); }
 .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: 3px; text-shadow: 0 0 14px rgba(var(--accent-rgb), .45); }
-header > a:not(.logo) { color: var(--muted); font-size: 14px; transition: .2s; }
-header > a:not(.logo):hover { color: var(--accent); text-shadow: 0 0 12px rgba(var(--accent-rgb), .6); text-decoration: none; }
-
-.layout { display: grid; grid-template-columns: 260px 1fr; max-width: 1400px; margin: auto; min-height: calc(100vh - 68px); }
+.header-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: 14px; }
+.header-links a:hover { color: var(--accent); }
+.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1400px; margin: auto; min-height: calc(100vh - 68px); }
 aside { position: sticky; top: 68px; align-self: start; max-height: calc(100vh - 68px); overflow-y: auto; padding: 30px 22px; border-right: 1px solid var(--border); }
-aside h3, aside h4 { color: var(--accent); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin: 25px 0 12px; text-shadow: 0 0 10px rgba(var(--accent-rgb), .5); }
-aside h3:first-child, aside h4:first-child { margin-top: 0; }
-aside h3::before, aside h4::before { content: "▰ "; }
-aside a { display: block; color: var(--muted); padding: 9px 12px; border-radius: 8px; font-size: 14px; border-left: 2px solid transparent; transition: .18s; }
-aside a:hover, aside a.active { color: var(--accent); background: rgba(var(--accent-rgb), .1); border-left-color: var(--accent); text-decoration: none; }
-
-main { padding: 50px 6%; max-width: 1050px; width: 100%; }
-.tag, .eyebrow { display: inline-block; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 12px; border-radius: 30px;
-    border: 1px solid rgba(var(--accent-rgb), .45); background: rgba(var(--accent-rgb), .08); box-shadow: 0 0 16px rgba(var(--accent-rgb), .18); }
-h1 { font-size: 42px; margin: 18px 0 10px; font-weight: 900; letter-spacing: -.5px; text-shadow: 0 0 28px rgba(var(--accent-rgb), .3); }
+aside h2 { color: var(--accent); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin: 25px 0 12px; border: 0; padding: 0; }
+aside h2:first-child { margin-top: 0; }
+aside a { display: block; color: var(--muted); padding: 8px 12px; border-radius: 8px; font-size: 14px; border-left: 2px solid transparent; transition: .18s; }
+aside a:hover, aside a.active { color: var(--accent); background: rgba(var(--accent-rgb), .1); border-left-color: var(--accent); }
+main { padding: 50px 6%; max-width: 1050px; width: 100%; min-width: 0; }
+h1 { font-size: clamp(32px, 5vw, 42px); margin: 0 0 10px; font-weight: 900; letter-spacing: -.5px; text-shadow: 0 0 28px rgba(var(--accent-rgb), .3); }
 h2 { font-size: 23px; margin-top: 46px; padding-bottom: 10px; border-bottom: 1px solid var(--border); letter-spacing: .5px; }
 h2::before { content: "▰ "; color: var(--accent); text-shadow: 0 0 12px rgba(var(--accent-rgb), .8); }
-h3 { margin-top: 25px; }
+h3 { margin-top: 24px; }
 p, li { color: var(--muted); line-height: 1.8; }
+li { margin-bottom: 6px; }
 li::marker { color: var(--accent); }
 .subtitle { font-size: 17px; max-width: 750px; }
 strong { color: var(--text); }
-
 .card { position: relative; padding: 22px; margin: 20px 0; border-radius: 14px; border: 1px solid var(--border);
     background: linear-gradient(160deg, rgba(var(--accent-rgb), .09), var(--panel) 48%); box-shadow: inset 0 1px 0 rgba(var(--accent-rgb), .3); }
 .card::before, .card::after { content: ""; position: absolute; width: 16px; height: 16px; filter: drop-shadow(0 0 4px var(--accent)); pointer-events: none; }
 .card::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); border-radius: 14px 0 0 0; }
 .card::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); border-radius: 0 0 14px 0; }
-.card h3 { margin-top: 0; color: var(--accent); text-shadow: 0 0 12px rgba(var(--accent-rgb), .45); }
-
-.note, .notice { margin: 20px 0; padding: 14px 18px; color: var(--muted); border-radius: 10px; border-left: 3px solid var(--accent);
-    background: linear-gradient(90deg, rgba(var(--accent-rgb), .12), rgba(var(--accent-rgb), .03)); box-shadow: 0 0 18px rgba(var(--accent-rgb), .08); }
-
-code { font-family: Consolas, "Courier New", monospace; color: var(--accent); background: rgba(var(--accent-rgb), .1); padding: 2px 6px; border-radius: 5px; }
-pre { background: #030710; border: 1px solid var(--border); border-radius: 10px; padding: 18px; overflow-x: auto; color: #9fe9ff; box-shadow: inset 0 0 24px rgba(var(--accent-rgb), .06); }
-pre code { background: none; padding: 0; color: inherit; }
-
-footer { border-top: 1px solid var(--border); margin-top: 50px; padding: 22px; text-align: center; color: var(--muted); font-size: 13px; }
-
+.card h3 { margin-top: 0; color: var(--accent); }
+.card p:last-child { margin-bottom: 0; }
+.note { margin: 20px 0; padding: 14px 18px; color: var(--muted); border-radius: 10px; border-left: 3px solid var(--accent);
+    background: linear-gradient(90deg, rgba(var(--accent-rgb), .12), rgba(var(--accent-rgb), .03)); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 8px; }
+.btn { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #03131d; font-weight: 800; padding: 11px 18px; border-radius: 8px; box-shadow: 0 0 16px rgba(var(--accent-rgb), .25); }
+.btn:hover { filter: brightness(1.12); }
+.btn.secondary { background: var(--panel2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+code { font-family: Consolas, "Courier New", monospace; color: var(--accent); background: rgba(var(--accent-rgb), .1); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; font-size: .95em; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin: 18px 0; }
+table { width: 100%; border-collapse: collapse; text-align: left; background: var(--panel); font-size: 14px; }
+thead { color: var(--accent); background: var(--panel2); }
+td, th { padding: 12px 15px; border-bottom: 1px solid var(--border); vertical-align: top; }
+td { color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { color: var(--text); }
+details { margin: 10px 0; border: 1px solid var(--border); background: var(--panel); border-radius: 10px; padding: 12px 16px; }
+summary { cursor: pointer; color: var(--text); font-weight: 700; }
+details p { margin-bottom: 4px; }
+footer { border-top: 1px solid var(--border); margin-top: 50px; padding: 22px 0; text-align: center; color: var(--muted); font-size: 13px; }
 @media (max-width: 800px) {
-    header { position: static; }
+    header { position: static; flex-wrap: wrap; padding: 14px 22px; }
     .layout { grid-template-columns: 1fr; }
-    aside { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--border); }
+    aside { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--border); padding: 20px; }
+    aside nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 3px; }
     main { padding: 32px 22px; }
-    h1 { font-size: 32px; }
+    html { scroll-padding-top: 12px; }
+    td, th { padding: 9px 11px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } aside a { transition: none; } }
 </style>
 </head>
 <body>
 <header>
-<a class="logo" href="../index.html"><span class="pk-mark">PK</span>SCRIPTS</a>
-<a href="../index.html">← Documentation Home</a>
+    <a class="logo" href="../index.html"><span class="pk-mark">PK</span>SCRIPTS</a>
+    <nav class="header-links" aria-label="Main navigation">
+        <a href="../index.html">← Documentation Home</a>
+        <a href="https://bot.rackcityrp.party">Dashboard</a>
+        <a href="https://discord.gg/qNqnftvefz">Discord Support</a>
+    </nav>
 </header>
 <div class="layout">
 <aside>
-<h4>PK NEXUS</h4>
-<a class="active" href="#overview">Overview</a>
-<a href="#features">Features</a>
-<a href="#requirements">Requirements</a>
-<a href="#setup">Getting Started</a>
-<a href="#installation">Installation</a>
-<a href="#configuration">Configuration</a>
-<a href="#integrations">Integrations</a>
-<a href="#permissions">Permissions</a>
-<a href="#commands">Commands</a>
-<a href="#troubleshooting">Troubleshooting</a>
-<h4>OTHER RESOURCES</h4>
-<a href="pk-notify.html">PK Notify</a>
-<a href="pk-textui.html">PK TextUI</a>
-<a href="pk-government.html">PK Government</a>
-<a href="pk-sportsbook.html">PK Sportsbook</a>
-<a href="pk-dragstrip.html">PK Drag Strip</a>
-<a href="pk-vehicle-lifts.html">PK Vehicle Lift Kits</a>
+    <h2>PK Nexus</h2>
+    <nav aria-label="Guide sections">
+        <a class="active" href="#overview">Overview</a>
+        <a href="#installation">Installation</a>
+        <a href="#configuration">Dashboard setup</a>
+        <a href="#permissions">Permissions</a>
+        <a href="#onboarding">Onboarding &amp; safety</a>
+        <a href="#tickets">Tickets &amp; transcripts</a>
+        <a href="#applications">Applications</a>
+        <a href="#suggestions">Suggestions</a>
+        <a href="#backlog">Dev backlog automation</a>
+        <a href="#announcements">Announcements</a>
+        <a href="#integrations">Live &amp; GitHub feeds</a>
+        <a href="#features">Other modules</a>
+        <a href="#premium">Free vs. Premium</a>
+        <a href="#commands">Bot commands</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#support">Support &amp; policies</a>
+    </nav>
+    <h2>Other resources</h2>
+    <nav aria-label="FiveM resources">
+        <a href="pk-notify.html">PK Notify</a>
+        <a href="pk-textui.html">PK TextUI</a>
+        <a href="pk-government.html">PK Government</a>
+        <a href="pk-sportsbook.html">PK Sportsbook</a>
+        <a href="pk-dragstrip.html">PK Drag Strip</a>
+        <a href="pk-vehicle-lifts.html">PK Vehicle Lift Kits</a>
+    </nav>
 </aside>
 <main>
-<span class="tag">PK SCRIPTS DEVELOPMENT</span>
-<h1>PK Nexus</h1>
-<p>
-Welcome to the official PK Nexus documentation.
-Learn how to configure, manage and integrate PK Nexus
-with your Discord community and supported services.
-</p>
+<section id="overview">
+    <h1>PK Nexus</h1>
+    <p class="subtitle">An all-in-one Discord bot for community management, safety, support tickets, developer workflows and creator notifications. Set it up through your own server's web dashboard.</p>
+    <div class="actions">
+        <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1573426501276270602">Add to Discord</a>
+        <a class="btn secondary" href="https://bot.rackcityrp.party">Open Dashboard</a>
+        <a class="btn secondary" href="https://discord.gg/qNqnftvefz">Get Support</a>
+    </div>
+    <div class="note"><strong>Version 1.1 launch preview:</strong> Core features are free. Premium is being prepared for launch, and the paid subscription is not yet available. The limits below describe the planned enforced plans.</div>
+</section>
 
-<div class="card">
-<strong>Product:</strong> PK Nexus<br><br>
-<strong>Developer:</strong> PK Scripts Development<br><br>
-<strong>Platform:</strong> Discord<br><br>
-<strong>Product type:</strong> Discord Bot<br><br>
-<strong>Status:</strong> Released<br><br>
-<strong>Version:</strong> To be confirmed
-</div>
+<section id="installation">
+    <h2>Install PK Nexus in your Discord</h2>
+    <p>You do not need to download files, run a VPS, create a bot token or install anything in your FiveM server. PK Nexus is hosted by PK Scripts.</p>
+    <ol>
+        <li>Sign in to the Discord account that owns your server or has <strong>Manage Server</strong> permission.</li>
+        <li>Select <a href="https://discord.com/oauth2/authorize?client_id=1573426501276270602">Add to Discord</a> above. If Discord shows installation options, choose <strong>Add to Server</strong>, not only your personal account.</li>
+        <li>Choose your server, review the requested permissions and authorize the app. If the install link is unavailable, use the bot profile's Add App option when offered, or ask for the official invite in our support server.</li>
+        <li>In your server's role settings, place the PK Nexus role above any roles the bot needs to manage. Review channel overrides.</li>
+        <li>Open a channel and test <code>/ping</code>. Then open the dashboard to configure your modules.</li>
+    </ol>
+    <p>See Discord's <a href="https://support.discord.com/hc/en-us/articles/21334461140375-Using-Apps-on-Discord">guide to adding apps</a> for its authorization process.</p>
+</section>
 
-<h2 id="overview">Overview</h2>
-<p>
-PK Nexus is a Discord management and community integration
-bot developed by PK Scripts. This documentation provides
-guidance for server owners using the bot.
-</p>
+<section id="configuration">
+    <h2>Dashboard setup</h2>
+    <ol>
+        <li>Visit <a href="https://bot.rackcityrp.party">bot.rackcityrp.party</a> and select <strong>Log in with Discord</strong>.</li>
+        <li>Authorize the login. You can manage servers where you have the required server permissions and PK Nexus is installed.</li>
+        <li>Choose the correct server in the dropdown at the top of the dashboard.</li>
+        <li>Use the sidebar to open a module, choose the channels and roles, enable it when applicable and save changes.</li>
+        <li>Post panels where needed and test each module before opening it to members.</li>
+    </ol>
+    <div class="note">The dashboard's owner-password login is for the bot developer, not individual server owners. Use your own Discord login. Settings and Premium server assignments are separate for each server.</div>
+</section>
 
-<h2 id="features">Features</h2>
-<ul>
-<li>Discord server management tools</li>
-<li>Community automation and management</li>
-<li>Configurable bot integrations</li>
-<li>PK Scripts ecosystem integration</li>
-</ul>
-<p>Additional features and module-specific instructions will be documented as they are verified.</p>
+<section id="permissions">
+    <h2>Permissions and role setup</h2>
+    <p>Use the minimum permissions your enabled modules need. Discord's role hierarchy and channel-specific overrides still apply.</p>
+    <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Typical bot permissions</th></tr></thead>
+        <tbody>
+        <tr><td>Messages &amp; panels</td><td>View Channel, Send Messages, Embed Links, Read Message History; Attach Files for uploads and transcripts; Add Reactions where used.</td></tr>
+        <tr><td>Verification, auto roles, self-assign roles, rewards</td><td>Manage Roles. Bot role above roles to be assigned.</td></tr>
+        <tr><td>Tickets &amp; temporary voice rooms</td><td>Manage Channels; Manage Roles for permission overwrites; Move Members and Connect for voice workflows.</td></tr>
+        <tr><td>Moderation &amp; anti-raid</td><td>Manage Messages, Moderate Members, Kick Members and Ban Members as applicable. Bot role must outrank the target.</td></tr>
+        <tr><td>Action logs &amp; invite tracker</td><td>View Audit Log for relevant audit events; Manage Server for invite tracking.</td></tr>
+        <tr><td>Announcements &amp; sticky messages</td><td>Message permissions in the destination channel; role-mention permission where needed. Followed news must originate in an Announcement channel.</td></tr>
+        </tbody>
+    </table></div>
+    <div class="note">Do not grant Administrator automatically. Keep ticket logs, application reviews, confession logs, action logs and developer task channels restricted to trusted staff. Use a test channel to validate permissions.</div>
+</section>
 
-<h2 id="requirements">Requirements</h2>
-<ul>
-<li>A Discord account</li>
-<li>A Discord server where you have permission to add applications</li>
-<li>PK Nexus bot access</li>
-</ul>
+<section id="onboarding">
+    <h2>Onboarding &amp; moderation</h2>
+    <ul>
+        <li><strong>Welcome / Goodbye:</strong> Set a welcome channel, messages and optional image cards, then save and preview.</li>
+        <li><strong>Verification:</strong> Enable the module, select your verified role and run <code>/verify-panel</code> in your verification channel.</li>
+        <li><strong>Auto role:</strong> Give new members a starter role on join. Do not use it to bypass your verification process.</li>
+        <li><strong>Self-assign roles:</strong> Create a panel with buttons, a dropdown or reactions and choose whether members can select one or several roles.</li>
+        <li><strong>Automod:</strong> Configure link restrictions, blocked words, mass mentions and capitalization limits. Members with Manage Messages are exempt.</li>
+        <li><strong>Anti-raid:</strong> Set the join threshold, time window and kick or ban action. Start conservatively to avoid affecting legitimate members.</li>
+        <li><strong>Action logs:</strong> Select a staff-only channel and choose which events to record. Review warnings and notes in their dashboard pages.</li>
+    </ul>
+</section>
 
-<h2 id="setup">Getting Started</h2>
-<ol>
-<li>Obtain access to PK Nexus through its official distribution channel.</li>
-<li>Invite the bot to your Discord server using its official authorization link.</li>
-<li>Grant only the permissions required by the features you enable.</li>
-<li>Review the bot's setup instructions.</li>
-<li>Verify that the bot is online and responding.</li>
-</ol>
+<section id="tickets">
+    <h2>Tickets &amp; transcripts</h2>
+    <ol>
+        <li>Open <strong>Tickets</strong>, enable the module, set the panel text, default category, support role and private log channel.</li>
+        <li>Add ticket buttons for your community, such as General Support, Bug Report or Purchase Support. Each can have its own category and staff role.</li>
+        <li>Save the panel and post it in a public support channel, or use <code>/ticket-panel</code>.</li>
+        <li>Have a member open a test ticket. Staff can claim, unclaim and close tickets. Enable ratings if you want feedback.</li>
+        <li>When a ticket closes, check the staff log for a summary and transcript. Open <strong>Transcripts</strong> in the dashboard to download, view eligible HTML archives or delete records.</li>
+    </ol>
+    <p>Moving from another ticket bot? Staff can use <code>/ticket-adopt</code> inside an existing ticket channel and supply the ticket owner's account. An optional channel, ticket type and number can be set.</p>
+    <div class="note">Set a working private log channel first. If the bot cannot send the closing summary and transcript there, the ticket remains open. Free archives provide text downloads; Premium includes hosted HTML and longer retention. Discord log copies are separate from the dashboard archive.</div>
+</section>
 
-<h2 id="installation">Installation</h2>
-<p>
-PK Nexus is hosted as a Discord application. It does not require
-installation inside your FiveM server unless a separately
-documented integration requires it.
-</p>
+<section id="applications">
+    <h2>Applications</h2>
+    <ol>
+        <li>Enable <strong>Applications</strong> and set a private review channel, reviewer role and optional approval role.</li>
+        <li>Build your forms (for example Staff, EMS or PD) with their own questions and optional per-form channels and roles.</li>
+        <li>Post the application panel. Members can press the relevant button or run <code>/apply</code>.</li>
+        <li>Staff review submissions in the <strong>Application queue</strong> or use the Discord review buttons. Members can check <code>/application-status</code>.</li>
+    </ol>
+</section>
 
-<h2 id="configuration">Configuration</h2>
-<p>
-Configure PK Nexus using its supported dashboard, setup commands
-or configuration tools. Exact settings will be documented
-against the current bot release.
-</p>
+<section id="suggestions">
+    <h2>Suggestion board</h2>
+    <ol>
+        <li>Enable <strong>Suggestions</strong>, select your ideas channel and save.</li>
+        <li>Members submit ideas with <code>/suggest idea:</code> and vote using the reactions on the posted suggestion.</li>
+        <li>Open <strong>Suggestion board</strong> to review, search and update statuses: Pending, Under review, Approved, Denied or Implemented.</li>
+        <li>If you already have bot suggestions in the configured channel, use the board's import option to bring supported older suggestions into the board.</li>
+    </ol>
+</section>
 
-<h2 id="integrations">Integrations</h2>
-<p>
-Integration documentation will cover supported external
-services, FiveM connections, server management features
-and other supported applications.
-</p>
+<section id="backlog">
+    <h2>Dev backlog automation</h2>
+    <p>Manage reported bugs, development tasks and feature requests in one board. The workflow is Backlog → In Progress → Testing → Completed, with Rejected for work that will not proceed.</p>
+    <div class="card">
+        <h3>Automatically turn selected tickets into tasks</h3>
+        <ol>
+            <li>Open <strong>Dev backlog</strong>, enable it, select your developer role and private board and updates channels.</li>
+            <li>Under <strong>Backlog automation</strong>, check only the ticket types that should create a task, such as Bug Report. Leave unrelated types unchecked.</li>
+            <li>For each checked type, select <strong>First reporter message</strong> or <strong>When ticket closes</strong>, then set the category and priority.</li>
+            <li>Optionally include a short reporter message excerpt in staff task details. Leave it off to minimize copied private content.</li>
+            <li>Optionally enable approved-suggestion automation to create a feature task when a suggestion is approved.</li>
+            <li>Save settings and click <strong>Post / refresh board</strong>.</li>
+        </ol>
+        <p>Each ticket or suggestion creates at most one automatic task. Automation does not bulk-import old closed tickets or recreate deleted automatic tasks. A link to the original report and, when available, its retained transcript helps staff investigate.</p>
+    </div>
+    <h3>Manage work and publish updates</h3>
+    <ul>
+        <li>Drag tasks between columns in the dashboard or run <code>/task view id:</code> and use the staff workflow buttons.</li>
+        <li>Use <code>/task from-ticket</code> for a manual task, or <code>/task assign</code> to assign a developer.</li>
+        <li>The Discord board updates its existing message instead of posting a new board each time. Optional updates announce new tasks and status changes separately.</li>
+        <li>Enable assignment and completion DMs if desired. Staff must confirm a task is complete; the bot cannot test or fix a FiveM resource itself.</li>
+        <li>Generate a changelog from completed tasks, review for private information, then publish when ready.</li>
+    </ul>
+</section>
 
-<h2 id="permissions">Permissions</h2>
-<div class="note">
-Only grant the permissions required for the features your
-Discord server uses. Review administrator-level access
-carefully before authorizing the bot.
-</div>
-<p>
-Exact permission requirements will be listed by feature
-once verified.
-</p>
+<section id="announcements">
+    <h2>Announcements &amp; partner news</h2>
+    <ol>
+        <li>Open <strong>Announcements</strong>, choose the destination channel, set an optional ping role and footer, and save.</li>
+        <li>Write an announcement from the dashboard or use <code>/announce</code> in Discord. An optional image can be included.</li>
+        <li>In a regular text channel, the message only posts in that channel.</li>
+        <li>In a Discord Announcement channel, PK Nexus automatically attempts to publish its message to the servers following that channel. Enable Community features if necessary to create Announcement channels.</li>
+    </ol>
+    <div class="note">To share news with a partner, the partner must follow your source Announcement channel and select their receiving channel. If posting succeeds but publishing fails, check the source channel before retrying so you do not send a duplicate.</div>
+</section>
 
-<h2 id="commands">Commands</h2>
-<p>
-Bot commands, slash command options, parameters and examples
-will be documented here as they are verified.
-</p>
+<section id="integrations">
+    <h2>Live alerts &amp; GitHub feeds</h2>
+    <h3>Twitch, Kick and YouTube</h3>
+    <ol>
+        <li>Open <strong>Live alerts</strong> in the dashboard, enable live announcements, choose a default channel, edit the message format and save.</li>
+        <li>Under Streamers, select Twitch, Kick or YouTube. Enter the creator's username (YouTube: @handle or channel ID).</li>
+        <li>Choose the default channel or a specific channel for that streamer, then Add.</li>
+        <li>Use <strong>Announce now</strong> sparingly to test a manual notification. Automatic live notifications depend on platform availability, polling and service connections.</li>
+    </ol>
+    <p>When a platform is not connected or fails to return results, contact support; the hosted bot's provider credentials are managed centrally, not by each customer.</p>
+    <h3>GitHub</h3>
+    <ol>
+        <li>Open <strong>GitHub</strong>, enable the feed, choose a destination channel, select events and enter repository names as <code>owner/repository</code> (comma-separated for multiple repositories). Save.</li>
+        <li>In the GitHub repository you administer, open <strong>Settings → Webhooks → Add webhook</strong>.</li>
+        <li>Copy the Payload URL and Secret from the PK Nexus dashboard into the webhook form. Choose content type <code>application/json</code> and keep the secret private.</li>
+        <li>Select the events enabled in the dashboard, such as pushes, pull requests, issues, releases or workflow runs, and add the webhook.</li>
+        <li>Check Recent deliveries and your Discord channel. Send a test message from the dashboard to verify the destination.</li>
+    </ol>
+    <p>Use named repositories; expanded repository limits are part of Premium. Only connect repositories you are authorized to monitor, and restrict the Discord destination if updates contain private repository information.</p>
+</section>
 
-<h2 id="troubleshooting">Troubleshooting</h2>
-<ul>
-<li>Verify the bot has been invited to your Discord server.</li>
-<li>Check its assigned role and channel permissions.</li>
-<li>Confirm required integrations are connected.</li>
-<li>Check the bot's status and available logs.</li>
-</ul>
+<section id="features">
+    <h2>Other modules</h2>
+    <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Dashboard page</th><th scope="col">What you can do</th></tr></thead>
+        <tbody>
+        <tr><td>Level rewards</td><td>Configure chat and voice XP, level-up notices and role rewards. Members can check ranks and leaderboards.</td></tr>
+        <tr><td>Invite tracker</td><td>Track member invites, bonus invites, departures and young-account indicators.</td></tr>
+        <tr><td>Starboard</td><td>Highlight messages after a configured reaction threshold.</td></tr>
+        <tr><td>Temp VC</td><td>Create temporary voice channels when members enter the hub.</td></tr>
+        <tr><td>Polls / Giveaways</td><td>Run votes and timed giveaways with optional role requirements for giveaways.</td></tr>
+        <tr><td>Tags</td><td>Set reusable answers, aliases, embeds, link buttons and optional role restrictions.</td></tr>
+        <tr><td>Sticky messages</td><td>Keep helpful messages near the bottom of selected channels using configurable refresh rules.</td></tr>
+        <tr><td>Embed builder</td><td>Compose, preview, save and publish formatted messages with images and buttons.</td></tr>
+        <tr><td>Confessions</td><td>Allow anonymous public submissions with identifiable, staff-only moderation logs. Tell members about this logging.</td></tr>
+        <tr><td>Keyword triggers</td><td>Configure keyword-based replies and optional warnings.</td></tr>
+        <tr><td>Changelog</td><td>Publish formatted patch notes and community updates.</td></tr>
+        <tr><td>Store</td><td>Configure supported store notifications and integrations if appropriate for your community. Store integrations are separate from Premium subscriptions.</td></tr>
+        <tr><td>Branding</td><td>Customize the bot's per-server identity, embed colors and footer with Premium. Shared bot activity remains controlled by the bot developer.</td></tr>
+        </tbody>
+    </table></div>
+</section>
 
+<section id="premium">
+    <h2>PK Nexus Premium</h2>
+    <div class="card">
+        <h3>$5.99/month per Discord user</h3>
+        <p>Planned Discord subscription. Premium includes two assignable server slots managed in the dashboard. Core moderation, safety, onboarding and starter tools remain free.</p>
+        <p><strong>Launch preview:</strong> Existing features remain enabled while subscription access and plan limits are tested. Check the dashboard or support announcements for launch availability.</p>
+    </div>
+    <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
+        <tbody>
+        <tr><td>Core safety, onboarding &amp; moderation</td><td>Included</td><td>Included</td></tr>
+        <tr><td>Custom per-server bot branding</td><td>—</td><td>Included</td></tr>
+        <tr><td>Premium server slots per subscriber</td><td>—</td><td>2</td></tr>
+        <tr><td>Live streamer entries (all 3 platforms combined)</td><td>5</td><td>25</td></tr>
+        <tr><td>GitHub repositories</td><td>1</td><td>30</td></tr>
+        <tr><td>Tags</td><td>25</td><td>200</td></tr>
+        <tr><td>Sticky messages</td><td>5</td><td>25</td></tr>
+        <tr><td>Saved embed templates</td><td>10</td><td>50</td></tr>
+        <tr><td>Role panels</td><td>5</td><td>20</td></tr>
+        <tr><td>Dashboard ticket archive</td><td>Text / up to 30 days</td><td>Text &amp; hosted HTML / up to 365 days</td></tr>
+        </tbody>
+    </table></div>
+    <h3>Activate your server slots</h3>
+    <ol>
+        <li>Once subscriptions launch, purchase PK Nexus Premium directly through Discord. Approved complimentary testers do not need to purchase a subscription.</li>
+        <li>Open the dashboard using the same Discord account and select <strong>Premium</strong>.</li>
+        <li>Refresh your subscription status, select an eligible server and click <strong>Assign slot</strong>. Repeat for a second server if needed.</li>
+    </ol>
+    <p>Premium is activated per assigned server, not on every server where you are a member. Approved testers can use their complimentary access with the same two-server assignment flow.</p>
+    <h3>Removing Premium or changing servers</h3>
+    <p>Once plan limits are enforced, removing a slot or losing subscription access pauses Premium features while keeping saved settings for eligible reactivation. Extra live feeds, tags and sticky messages pause above free limits. Existing posted role controls remain usable for onboarding; creation and reposting of extra panels is restricted. Existing templates remain editable and usable, but adding more is restricted. Archive retention and access rules still apply; expired or deleted files cannot be restored by reactivation.</p>
+    <p>Manage billing and cancellation through Discord. View the <a href="https://kilog257.github.io/pk-bot-legal/terms.html">Terms of Service</a> and <a href="https://kilog257.github.io/pk-bot-legal/privacy.html">Privacy Policy</a> for details.</p>
+</section>
+
+<section id="commands">
+    <h2>Quick command reference</h2>
+    <p>Type a slash in Discord to see available commands and their options. Access depends on your role, server settings and the feature.</p>
+    <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Commands</th><th scope="col">Purpose</th></tr></thead>
+        <tbody>
+        <tr><td><code>/ping</code></td><td>Check whether PK Nexus responds.</td></tr>
+        <tr><td><code>/verify-panel</code> <code>/rolepanel</code></td><td>Set up verification and self-assign roles.</td></tr>
+        <tr><td><code>/rank</code> <code>/leaderboard</code></td><td>Check XP and ranks.</td></tr>
+        <tr><td><code>/warn</code> <code>/warnings</code> <code>/note</code> <code>/timeout</code> <code>/kick</code> <code>/ban</code></td><td>Staff moderation commands.</td></tr>
+        <tr><td><code>/ticket-panel</code> <code>/ticket-adopt</code></td><td>Post ticket panel or adopt an existing ticket.</td></tr>
+        <tr><td><code>/apply</code> <code>/application-status</code> <code>/application-panel</code></td><td>Start, track and configure applications.</td></tr>
+        <tr><td><code>/suggest</code> <code>/announce</code></td><td>Submit a suggestion or send an announcement.</td></tr>
+        <tr><td><code>/task</code></td><td>Create, view, move, assign and list developer tasks; manage the board.</td></tr>
+        <tr><td><code>/tag</code> <code>/tags</code> <code>/sticky</code></td><td>Use saved answers or manage sticky messages.</td></tr>
+        <tr><td><code>/poll</code> <code>/giveaway</code></td><td>Create and manage polls and giveaways.</td></tr>
+        <tr><td><code>/invites</code> <code>/invite-leaderboard</code> <code>/invite-bonus</code></td><td>View invite statistics or adjust bonus invites (staff).</td></tr>
+        <tr><td><code>/confess</code> <code>/confession-panel</code></td><td>Submit confessions or post the panel.</td></tr>
+        </tbody>
+    </table></div>
+    <p>The dashboard's <strong>Bot commands</strong> page also provides a command reference.</p>
+</section>
+
+<section id="troubleshooting">
+    <h2>Troubleshooting</h2>
+    <details><summary>My server is missing from the dashboard.</summary><p>Confirm PK Nexus is installed in that server and you signed in with an account that owns it or has Manage Server / Administrator. Log out and back in after permission changes.</p></details>
+    <details><summary>The slash command is missing or says it is outdated.</summary><p>Check that the server installation includes application commands and your role can use them. Reload Discord and allow command updates to propagate. If it persists, report the command and server to support.</p></details>
+    <details><summary>The bot cannot post messages, give roles or create channels.</summary><p>Review the bot's role permissions and channel-specific overrides. For role assignment, its role must be above the target role. Check that the dashboard points to the correct channel and role.</p></details>
+    <details><summary>My ticket will not close.</summary><p>Confirm the configured ticket log channel still exists and the bot can view, send messages and attach files there. Fix permissions, then try closing again.</p></details>
+    <details><summary>Partner servers are not receiving announcements.</summary><p>Verify the source channel is a Discord Announcement channel, that the partner follows it, and that the bot is successfully publishing. Ordinary text channels cannot publish to followers.</p></details>
+    <details><summary>The dev backlog is not posting a new board message.</summary><p>The bot edits the existing board message. Check its latest content and the configured updates channel; use Post / refresh board when needed. Verify that the ticket type is selected and the configured creation trigger occurred.</p></details>
+    <details><summary>Premium is active but a feature is not unlocked.</summary><p>Use the Discord account that owns the entitlement or tester grant. Refresh the subscription and assign the slot to the correct server. Contact support if access does not update. During launch preview, plan enforcement is not yet live.</p></details>
+</section>
+
+<section id="support">
+    <h2>Need assistance?</h2>
+    <p>Join PK Scripts Discord for help, bug reports and feature requests. Include the affected module, what you expected, what happened and a screenshot if useful. Never share bot tokens, API keys, passwords, private ticket conversations or recovery codes.</p>
+    <div class="actions">
+        <a class="btn" href="https://discord.gg/qNqnftvefz">Join Discord Support</a>
+        <a class="btn secondary" href="https://bot.rackcityrp.party">Open Dashboard</a>
+    </div>
+    <p><a href="https://kilog257.github.io/pk-bot-legal/privacy.html">Privacy Policy</a> · <a href="https://kilog257.github.io/pk-bot-legal/terms.html">Terms of Service</a></p>
+</section>
 <footer>© 2026 PK Scripts Development. All rights reserved.</footer>
 </main>
 </div>
 <script>
-// highlight the sidebar link of the section being read
 (function () {
-    var links = [].slice.call(document.querySelectorAll('aside a[href^="#"]'));
-    var map = links.map(function (a) { return [a, document.getElementById(a.getAttribute('href').slice(1))]; }).filter(function (p) { return p[1]; });
-    if (!map.length || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            links.forEach(function (l) { l.classList.remove('active'); });
-            map.forEach(function (p) { if (p[1] === e.target) p[0].classList.add('active'); });
+    const links = [...document.querySelectorAll('aside a[href^="#"]')];
+    const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+    function highlight() {
+        const offset = window.innerWidth <= 800 ? 20 : 100;
+        let active = 0;
+        sections.forEach((section, index) => { if (section && section.getBoundingClientRect().top <= offset) active = index; });
+        links.forEach((link, index) => {
+            link.classList.toggle('active', index === active);
+            if (index === active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
         });
-    }, { rootMargin: '-80px 0px -65% 0px' });
-    map.forEach(function (p) { io.observe(p[1]); });
+    }
+    window.addEventListener('scroll', highlight, {passive:true});
+    window.addEventListener('resize', highlight);
+    window.addEventListener('hashchange', highlight);
+    highlight();
 })();
 </script>
 </body>
